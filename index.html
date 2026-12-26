@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physics by Dr. Somnath | CSIR-NET • MH-SET • NEET • JEE</title>
+
+  <!-- PWA Manifest & Theme Meta Tags -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Physics by Dr. Somnath" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for Crisp Mathematical Equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            slateDark: {
+              950: '#020617',
+              900: '#0f172a',
+              850: '#131d35',
+              800: '#1e293b',
+              700: '#334155',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .katex {
+      font-size: 1.05em !important;
+      color: #f8fafc;
+    }
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.25rem 0;
+    }
+    @media print {
+      header, nav, #controlsBar, #toastContainer, button {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .katex {
+        color: #0f172a !important;
+      }
+      .formula-card {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #0f172a !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slateDark-950 text-slate-100 font-sans antialiased min-h-screen pb-24 md:pb-12 selection:bg-blue-500/30 selection:text-blue-200">
+
+  <!-- ========================================================= -->
+  <!-- TOP NAVIGATION BAR                                        -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 bg-slateDark-900/95 backdrop-blur-md border-b border-slate-800/90 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 p-0.5 shadow-md shadow-blue-900/30 flex-shrink-0">
+          <div class="w-full h-full bg-slateDark-950 rounded-[10px] flex items-center justify-center">
+            <svg class="w-6 h-6 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+              <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)" />
+              <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(90 12 12)" />
+              <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(150 12 12)" />
+            </svg>
+          </div>
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-base sm:text-lg text-white leading-tight tracking-tight">
+            Physics by Dr. Somnath
+          </h1>
+          <p class="text-[11px] font-medium text-blue-400">
+            CSIR-NET • MH-SET • NEET • JEE
+          </p>
+        </div>
+      </div>
+
+      <!-- Exam Track Switcher Toggle -->
+      <div class="order-3 sm:order-2 w-full sm:w-auto flex items-center bg-slateDark-950 p-1 rounded-xl border border-slate-800">
+        <button
+          id="track-btn-net_set"
+          onclick="switchTrack('net_set')"
+          class="flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all"
+        >
+          CSIR-NET / MH-SET
+        </button>
+        <button
+          id="track-btn-neet_jee"
+          onclick="switchTrack('neet_jee')"
+          class="flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all"
+        >
+          JEE / NEET / MHT-CET
+        </button>
+      </div>
+
+      <!-- Student Progress Badge -->
+      <div class="order-2 sm:order-3 flex items-center gap-2 bg-slateDark-800/90 border border-slate-700/80 px-3 py-1.5 rounded-xl">
+        <i data-lucide="award" class="w-4 h-4 text-emerald-400"></i>
+        <div class="text-xs leading-tight">
+          <span class="text-slate-400 hidden sm:inline">Done:</span>
+          <span id="headerProgressCount" class="font-display font-bold text-white">0/8</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop Main Tabs -->
+    <div class="hidden md:block border-t border-slate-800/80 bg-slateDark-900/60">
+      <div class="max-w-6xl mx-auto px-4 flex items-center gap-2 py-2">
+        <button onclick="switchTab('lectures')" id="desk-tab-lectures" class="desk-tab-btn flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all">
+          <i data-lucide="play-circle" class="w-4 h-4"></i> Lectures
+        </button>
+        <button onclick="switchTab('quiz')" id="desk-tab-quiz" class="desk-tab-btn flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all">
+          <i data-lucide="brain-circuit" class="w-4 h-4"></i> PYQ Quiz
+        </button>
+        <button onclick="switchTab('formulas')" id="desk-tab-formulas" class="desk-tab-btn flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all">
+          <i data-lucide="sigma" class="w-4 h-4"></i> Formula Sheets
+        </button>
+        <button onclick="switchTab('notes')" id="desk-tab-notes" class="desk-tab-btn flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all">
+          <i data-lucide="file-text" class="w-4 h-4"></i> PDF Notes
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- MAIN CONTENT AREA                                         -->
+  <!-- ========================================================= -->
+  <main class="max-w-6xl mx-auto px-4 pt-5 space-y-5">
+
+    <!-- Track Summary & Topic Filter Bar -->
+    <section id="controlsBar" class="bg-slateDark-900 rounded-2xl p-4 border border-slate-800 space-y-3 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span id="trackBadgeLabel" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-500/15 text-blue-300 border border-blue-500/30">
+            CSIR-NET / MH-SET Track
+          </span>
+          <span id="trackStatsText" class="text-xs text-slate-400">
+            8 Chapters • Video Lectures, PYQs, Formulas & PDF Notes
+          </span>
+        </div>
+        <button onclick="window.print()" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white bg-slateDark-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg border border-slate-700 transition-colors">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i> Print Formulas
+        </button>
+      </div>
+
+      <!-- Chapter Filter Pills -->
+      <div id="chapterFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- TAB 1: VIDEO LECTURES -->
+    <section id="view-lectures" class="tab-view space-y-4">
+      <div id="lecturesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- TAB 2: INTERACTIVE PYQ QUIZ -->
+    <section id="view-quiz" class="tab-view hidden space-y-4">
+      <!-- Score & Controls Header -->
+      <div class="bg-slateDark-900 rounded-2xl p-4 border border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center font-display font-bold text-indigo-300 text-sm">
+            <span id="quizScoreText">0/0</span>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-sm sm:text-base text-white">Interactive PYQ & Mock Quiz</h2>
+            <p class="text-xs text-slate-400">Instant checking with step-by-step KaTeX derivations</p>
+          </div>
+        </div>
+        <button onclick="resetQuiz()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slateDark-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Score
+        </button>
+      </div>
+
+      <div id="quizList" class="space-y-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- TAB 3: FORMULA SHEETS -->
+    <section id="view-formulas" class="tab-view hidden space-y-4">
+      <div class="bg-slateDark-900 rounded-2xl p-3.5 border border-slate-800 flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input
+            type="text"
+            id="formulaSearchInput"
+            oninput="renderFormulas()"
+            placeholder="Search formulas (e.g., Schrödinger, Maxwell, Gauss, Snell)..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slateDark-950 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500"
+          />
+        </div>
+        <button
+          id="bookmarkOnlyBtn"
+          onclick="toggleBookmarkFilter()"
+          class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition-all bg-slateDark-800 text-slate-300 border-slate-700 hover:bg-slate-700"
+        >
+          <i data-lucide="bookmark" class="w-4 h-4"></i>
+          <span>Bookmarked Only</span>
+        </button>
+      </div>
+
+      <div id="formulasGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- TAB 4: PDF NOTES -->
+    <section id="view-notes" class="tab-view hidden space-y-4">
+      <div class="bg-slateDark-900 rounded-2xl p-4 border border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-display font-bold text-sm sm:text-base text-white">Chapter-wise PDF Notes & Revision Sheets</h2>
+          <p class="text-xs text-slate-400">Hosted on Google Drive • Opens cleanly in browser for viewing & download</p>
+        </div>
+      </div>
+
+      <div id="notesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- MOBILE BOTTOM NAVIGATION BAR                              -->
+  <!-- ========================================================= -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-slateDark-900/95 backdrop-blur-md border-t border-slate-800 px-2 py-1.5">
+    <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
+      <button onclick="switchTab('lectures')" id="mob-tab-lectures" class="mob-tab-btn flex flex-col items-center py-1.5 rounded-xl text-[10px] font-bold transition-all">
+        <i data-lucide="play-circle" class="w-5 h-5 mb-0.5"></i> Lectures
+      </button>
+      <button onclick="switchTab('quiz')" id="mob-tab-quiz" class="mob-tab-btn flex flex-col items-center py-1.5 rounded-xl text-[10px] font-bold transition-all">
+        <i data-lucide="brain-circuit" class="w-5 h-5 mb-0.5"></i> PYQ Quiz
+      </button>
+      <button onclick="switchTab('formulas')" id="mob-tab-formulas" class="mob-tab-btn flex flex-col items-center py-1.5 rounded-xl text-[10px] font-bold transition-all">
+        <i data-lucide="sigma" class="w-5 h-5 mb-0.5"></i> Formulas
+      </button>
+      <button onclick="switchTab('notes')" id="mob-tab-notes" class="mob-tab-btn flex flex-col items-center py-1.5 rounded-xl text-[10px] font-bold transition-all">
+        <i data-lucide="file-text" class="w-5 h-5 mb-0.5"></i> PDF Notes
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========================================================= -->
+  <!-- VIDEO LECTURE PLAYER MODAL                                -->
+  <!-- ========================================================= -->
+  <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slateDark-950/85 backdrop-blur-sm p-3 sm:p-5">
+    <div class="bg-slateDark-900 rounded-2xl max-w-3xl w-full border border-slate-700 overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+      <!-- Header -->
+      <div class="px-4 py-3 bg-slateDark-950 border-b border-slate-800 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="modalChapterTag" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-blue-600/20 text-blue-300 border border-blue-500/30 flex-shrink-0">
+            Chapter
+          </span>
+          <h3 id="modalTitle" class="font-display font-bold text-sm sm:text-base text-white truncate">
+            Lecture Title
+          </h3>
+        </div>
+        <button onclick="closeVideoModal()" class="p-1.5 rounded-lg bg-slateDark-800 hover:bg-slate-700 text-slate-300 flex-shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+        <!-- Responsive 16:9 YouTube Embed -->
+        <div class="w-full aspect-video rounded-xl overflow-hidden bg-black border border-slate-800">
+          <iframe
+            id="modalIframe"
+            class="w-full h-full"
+            src=""
+            title="Video Lecture Player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
+          <div class="flex items-center gap-3 text-xs text-slate-400">
+            <span id="modalExamBadge" class="font-semibold text-indigo-300">CSIR-NET / MH-SET</span>
+            <span>•</span>
+            <span id="modalDuration" class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 45 min</span>
+          </div>
+          <button
+            id="modalCompleteBtn"
+            onclick="toggleCurrentLectureComplete()"
+            class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all"
+          >
+            <!-- Updated via JS -->
+          </button>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Key Takeaways</h4>
+          <ul id="modalTakeaways" class="space-y-1.5 text-sm text-slate-200">
+            <!-- Populated via JS -->
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-20 md:bottom-6 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION DATA & LOGIC                                  -->
+  <!-- ========================================================= -->
+  <script>
+    /**
+     * =====================================================================
+     * EASY CONTENT MANAGEMENT SECTION FOR DR. SOMNATH
+     * ---------------------------------------------------------------------
+     * 1. Replace every "REPLACE_WITH_YOUTUBE_ID" with your 11-character
+     *    YouTube Video ID (e.g., from https://youtu.be/ABC123xyz00 -> ABC123xyz00).
+     * 2. Replace every "REPLACE_WITH_DRIVE_FILE_ID" with your Google Drive
+     *    file ID (from /file/d/FILE_ID/view?usp=sharing).
+     * =====================================================================
+     */
+    const APP_DATA = {
+      // ===================================================================
+      // TRACK 1: CSIR-NET / MH-SET (M.Sc. / Advanced Physics)
+      // ===================================================================
+      net_set: {
+        label: "CSIR-NET / MH-SET",
+        chapters: [
+          "All",
+          "Quantum Mechanics",
+          "Classical Mechanics",
+          "Electrodynamics",
+          "Mathematical Physics",
+          "Statistical Mechanics",
+          "Solid State Physics & Electronics"
+        ],
+        lectures: [
+          // Quantum Mechanics (13 Chapters)
+          {
+            id: "net_qm_1",
+            chapter: "Quantum Mechanics",
+            exam: "CSIR-NET / MH-SET",
+            title: "Ch 1: Wave-Particle Duality & Uncertainty Principle",
+            duration: "42 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "de Broglie wavelength & phase vs. group velocity",
+              "Heisenberg uncertainty principle & minimum uncertainty wavepacket",
+              "Zero-point energy estimation using uncertainty relation"
+            ]
+          },
+          {
+            id: "net_qm_2",
+            chapter: "Quantum Mechanics",
+            exam: "CSIR-NET / MH-SET",
+            title: "Ch 2: Schrödinger Equation (Time-Dependent & Independent)",
+            duration: "48 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Probability density, probability current density & continuity equation",
+              "Stationary states & boundary conditions on ψ(x)",
+              "Ehrenfest's theorem & expectation value time evolution"
+            ]
+          },
+          {
+            id: "net_qm_3",
+            chapter: "Quantum Mechanics",
+            exam: "CSIR-NET / MH-SET",
+            title: "Ch 3: Dirac Notation, Operators & Commutators",
+            duration: "50 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Bra-ket algebra, Hermitian & unitary operators",
+              "Commutator identities & canonical commutation relations",
+              "Simultaneous eigenstates & generalized uncertainty principle"
+            ]
+          },
+          {
+            id: "net_qm_4",
+            chapter: "Quantum Mechanics",
+            exam: "CSIR-NET / MH-SET",
+            title: "Ch 4: 1D Potentials (Well, Step, Barrier, Delta)",
+            duration: "54 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Infinite & finite square well energy eigenvalues and parity",
+              "Potential step reflection/transmission & barrier tunneling",
+              "Dirac delta function bound state & scattering"
+            ]
+          },
+          {
+            id: "net_qm_5",
+            chapter: "Quantum Mechanics",
+            exam: "CSIR-NET / MH-SET",
+            title: "Ch 5: Simple Harmonic Oscillator (Ladder Operators)",
+            duration: "46 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Creation (a†) & annihilation (a) operators and number operator N",
+              "Energy eigenvalues Eₙ = (n + 1/2)ℏω & matrix elements",
+              "Coherent states & 3D isotropic harmonic oscillator degeneracy"
+            ]
+          },
+          {
+            id: "net_qm_6",
+            chapter: "Quantum Mechanics",
+            exam: "CSIR-NET / MH-SET",
+            title: "Ch 6: Angular Momentum, Spin & Clebsch-Gordan",
+            duration: "56 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Commutation relations for L, J & ladder operators L±",
+              "Pauli spin matrices, spin-1/2 eigenstates & rotation operator",
+              "Addition of angular momenta & Clebsch-Gordan coefficients"
+            ]
+          },
+          {
+            id: "net_qm_7",
+            chapter: "Quantum Mechanics",
+            exam: "CSIR-NET / MH-SET",
+            title: "Ch 7: Hydrogen Atom & Central Force Problems",
+            duration: "52 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Radial equation, effective potential & Laguerre polynomials",
+              "Bohr energy levels Eₙ = -13.6/n² eV & accidental degeneracy n²",
+              "Most probable radius & expectation values ⟨r⟩, ⟨1/r⟩"
+            ]
+          },
+          {
+            id: "net_qm_8",
+            chapter: "Quantum Mechanics",
+            exam: "CSIR-NET / MH-SET",
+            title: "Ch 8: Time-Independent Perturbation Theory",
+            duration: "50 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "1st and 2nd order non-degenerate energy corrections",
+              "Degenerate perturbation theory & Stark/Zeeman effect",
+              "Fine structure of hydrogen (relativistic + spin-orbit coupling)"
+            ]
+          },
+          {
+            id: "net_qm_9",
+            chapter: "Quantum Mechanics",
+            exam: "CSIR-NET / MH-SET",
+            title: "Ch 9: Variational Principle & WKB Approximation",
+            duration: "44 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Trial wavefunction optimization & upper bound on ground state energy",
+              "WKB quantization condition for turning points",
+              "Tunneling probability through arbitrary barriers"
+            ]
+          },
+          {
+            id: "net_qm_10",
+            chapter: "Quantum Mechanics",
+            exam: "CSIR-NET / MH-SET",
+            title: "Ch 10: Time-Dependent Perturbation & Fermi's Golden Rule",
+            duration: "48 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Transition probability for harmonic & sudden perturbations",
+              "Fermi's golden rule & transition rate to continuum",
+              "Electric dipole selection rules & adiabatic approximation"
+            ]
+          },
+          {
+            id: "net_qm_11",
+            chapter: "Quantum Mechanics",
+            exam: "CSIR-NET / MH-SET",
+            title: "Ch 11: Identical Particles & Pauli Exclusion",
+            duration: "40 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Symmetric (boson) vs. antisymmetric (fermion) wavefunctions",
+              "Slater determinant & exchange interaction energy",
+              "Spin-statistics theorem & ortho-/para-hydrogen"
+            ]
+          },
+          {
+            id: "net_qm_12",
+            chapter: "Quantum Mechanics",
+            exam: "CSIR-NET / MH-SET",
+            title: "Ch 12: Scattering Theory (Partial Wave & Born)",
+            duration: "50 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Differential & total scattering cross-section + optical theorem",
+              "Partial wave analysis, phase shifts & s-wave scattering",
+              "First Born approximation for Yukawa & Gaussian potentials"
+            ]
+          },
+          {
+            id: "net_qm_13",
+            chapter: "Quantum Mechanics",
+            exam: "CSIR-NET / MH-SET",
+            title: "Ch 13: Relativistic QM (Klein-Gordon & Dirac)",
+            duration: "52 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Klein-Gordon equation & negative probability density issue",
+              "Dirac matrices (α, β), properties & Dirac equation",
+              "Origin of intrinsic spin-1/2 & positron (hole theory)"
+            ]
+          },
+          // Classical Mechanics
+          {
+            id: "net_cm_1",
+            chapter: "Classical Mechanics",
+            exam: "CSIR-NET / MH-SET",
+            title: "Ch 1–3: Lagrangian Formulation & Central Force",
+            duration: "54 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Constraints, generalized coordinates & D'Alembert's principle",
+              "Euler-Lagrange equations & cyclic coordinates",
+              "Effective potential, Kepler's laws & orbit stability"
+            ]
+          },
+          {
+            id: "net_cm_2",
+            chapter: "Classical Mechanics",
+            exam: "CSIR-NET / MH-SET",
+            title: "Ch 4–6: Hamiltonian, Poisson Brackets & Canonical Transforms",
+            duration: "56 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Legendre transform & Hamilton's canonical equations",
+              "Fundamental Poisson brackets & canonical invariance",
+              "Generating functions (F₁, F₂, F₃, F₄) & Liouville's theorem"
+            ]
+          },
+          {
+            id: "net_cm_3",
+            chapter: "Classical Mechanics",
+            exam: "CSIR-NET / MH-SET",
+            title: "Ch 7–9: Small Oscillations, Rigid Body & Relativity",
+            duration: "52 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Normal mode frequencies via det(V - ω²T) = 0",
+              "Inertia tensor, principal axes & Euler equations",
+              "Lorentz transformations, four-vectors & relativistic kinematics"
+            ]
+          },
+          // Electrodynamics
+          {
+            id: "net_em_1",
+            chapter: "Electrodynamics",
+            exam: "CSIR-NET / MH-SET",
+            title: "Ch 1–3: Electrostatics, Method of Images & Magnetostatics",
+            duration: "50 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Laplace/Poisson equations & method of images",
+              "Multipole expansion (monopole, dipole, quadrupole)",
+              "Biot-Savart, Ampere's law & magnetic vector potential"
+            ]
+          },
+          {
+            id: "net_em_2",
+            chapter: "Electrodynamics",
+            exam: "CSIR-NET / MH-SET",
+            title: "Ch 4–8: Maxwell's Equations, EM Waves, Waveguides & Radiation",
+            duration: "58 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Maxwell's equations, Poynting theorem & gauge transformations",
+              "Fresnel equations, Brewster angle & skin depth in conductors",
+              "Rectangular waveguides, cutoff frequency & Larmor radiation"
+            ]
+          },
+          // Mathematical Physics
+          {
+            id: "net_mp_1",
+            chapter: "Mathematical Physics",
+            exam: "CSIR-NET / MH-SET",
+            title: "Ch 1–4: Vector Calculus, Linear Algebra & Special Functions",
+            duration: "50 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Curvilinear coordinates, Gauss/Stokes theorems & Dirac delta",
+              "Eigenvalues, diagonalization & Cayley-Hamilton theorem",
+              "Legendre, Bessel, Hermite & Laguerre generating functions"
+            ]
+          },
+          {
+            id: "net_mp_2",
+            chapter: "Mathematical Physics",
+            exam: "CSIR-NET / MH-SET",
+            title: "Ch 5–8: Complex Analysis, Transforms & Green's Functions",
+            duration: "54 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Cauchy-Riemann conditions, singularities & Residue theorem",
+              "Fourier & Laplace transforms for solving ODEs/PDEs",
+              "Green's functions, tensors & group theory basics"
+            ]
+          },
+          // Statistical Mechanics
+          {
+            id: "net_sm_1",
+            chapter: "Statistical Mechanics",
+            exam: "CSIR-NET / MH-SET",
+            title: "Ch 1–3: Thermodynamics, Ensembles & Partition Function",
+            duration: "48 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Thermodynamic potentials & Maxwell relations",
+              "Microcanonical, canonical & grand canonical ensembles",
+              "Partition function Z & fluctuations in energy/particle number"
+            ]
+          },
+          {
+            id: "net_sm_2",
+            chapter: "Statistical Mechanics",
+            exam: "CSIR-NET / MH-SET",
+            title: "Ch 4–7: MB, BE & FD Statistics + Phase Transitions",
+            duration: "52 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Bose-Einstein condensation & blackbody radiation",
+              "Fermi energy, degeneracy pressure & free electron gas",
+              "Ising model, critical exponents & random walk"
+            ]
+          },
+          // Solid State Physics & Electronics
+          {
+            id: "net_ssp_1",
+            chapter: "Solid State Physics & Electronics",
+            exam: "CSIR-NET / MH-SET",
+            title: "Ch 1–4: Crystal Structure, XRD, Phonons & Band Theory",
+            duration: "50 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Bravais lattices, Miller indices & Bragg's law",
+              "Reciprocal lattice, Brillouin zones & structure factor",
+              "Einstein/Debye specific heat, Bloch theorem & Kronig-Penney"
+            ]
+          },
+          {
+            id: "net_ssp_2",
+            chapter: "Solid State Physics & Electronics",
+            exam: "CSIR-NET / MH-SET",
+            title: "Ch 5–7: Semiconductors, Magnetism, Superconductivity & Electronics",
+            duration: "54 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Effective mass, Hall effect & carrier concentration",
+              "Dia-/para-/ferromagnetism & BCS/Meissner effect",
+              "Op-Amps, BJT/MOSFET, logic gates & flip-flops"
+            ]
+          }
+        ],
+        quizzes: [
+          {
+            id: "net_q1",
+            chapter: "Quantum Mechanics",
+            exam: "CSIR-NET PYQ",
+            question: "The value of the commutator $[x, p_x^2]$ is:",
+            options: [
+              "$i\\hbar p_x$",
+              "$2i\\hbar p_x$",
+              "$-2i\\hbar p_x$",
+              "$0$"
+            ],
+            correct: 1,
+            solution: "Using $[A, BC] = [A, B]C + B[A, C]$, we get $[x, p_x^2] = [x, p_x]p_x + p_x[x, p_x] = 2i\\hbar p_x$."
+          },
+          {
+            id: "net_q2",
+            chapter: "Quantum Mechanics",
+            exam: "MH-SET PYQ",
+            question: "For a 1D Simple Harmonic Oscillator in its ground state $|0\\rangle$, the energy eigenvalue is:",
+            options: [
+              "$0$",
+              "$\\dfrac{1}{2}\\hbar\\omega$",
+              "$\\hbar\\omega$",
+              "$\\dfrac{3}{2}\\hbar\\omega$"
+            ],
+            correct: 1,
+            solution: "From $E_n = \\left(n + \\dfrac{1}{2}\\right)\\hbar\\omega$, setting $n = 0$ gives the zero-point energy $E_0 = \\dfrac{1}{2}\\hbar\\omega$."
+          },
+          {
+            id: "net_q3",
+            chapter: "Classical Mechanics",
+            exam: "CSIR-NET PYQ",
+            question: "If a coordinate $q_i$ is cyclic (absent from the Lagrangian $L$), then which quantity is conserved?",
+            options: [
+              "Velocity $\\dot{q}_i$",
+              "Acceleration $\\ddot{q}_i$",
+              "Conjugate momentum $p_i = \\partial L / \\partial \\dot{q}_i$",
+              "Potential energy $V$"
+            ],
+            correct: 2,
+            solution: "From the Euler-Lagrange equation $\\dfrac{d}{dt}\\left(\\dfrac{\\partial L}{\\partial \\dot{q}_i}\\right) = \\dfrac{\\partial L}{\\partial q_i} = 0$, the conjugate momentum $p_i$ is constant."
+          }
+        ],
+        formulas: [
+          { id: "net_f1", chapter: "Quantum Mechanics", title: "Time-Independent Schrödinger Equation", latex: "$$\\hat{H}\\psi = E\\psi, \\qquad \\left(-\\frac{\\hbar^2}{2m}\\frac{d^2}{dx^2} + V(x)\\right)\\psi = E\\psi$$" },
+          { id: "net_f2", chapter: "Quantum Mechanics", title: "1D Harmonic Oscillator & Infinite Well", latex: "$$E_n^{\\text{SHO}} = \\left(n+\\frac{1}{2}\\right)\\hbar\\omega, \\qquad E_n^{\\text{box}} = \\frac{n^2\\pi^2\\hbar^2}{2mL^2}$$" },
+          { id: "net_f3", chapter: "Classical Mechanics", title: "Euler-Lagrange & Poisson Bracket", latex: "$$\\frac{d}{dt}\\left(\\frac{\\partial L}{\\partial \\dot{q}_i}\\right) - \\frac{\\partial L}{\\partial q_i} = 0, \\qquad \\{q_i, p_j\\} = \\delta_{ij}$$" },
+          { id: "net_f4", chapter: "Electrodynamics", title: "Maxwell's Equations (Differential Form)", latex: "$$\\nabla\\cdot\\vec{E} = \\frac{\\rho}{\\varepsilon_0}, \\quad \\nabla\\times\\vec{E} = -\\frac{\\partial\\vec{B}}{\\partial t}, \\quad \\nabla\\times\\vec{B} = \\mu_0\\vec{J} + \\mu_0\\varepsilon_0\\frac{\\partial\\vec{E}}{\\partial t}$$" },
+          { id: "net_f5", chapter: "Statistical Mechanics", title: "Canonical Partition Function & Free Energy", latex: "$$Z = \\sum_i e^{-\\beta E_i}, \\qquad F = -k_B T \\ln Z$$" },
+          { id: "net_f6", chapter: "Solid State Physics & Electronics", title: "Bragg's Law & Reciprocal Lattice", latex: "$$2d\\sin\\theta = n\\lambda, \\qquad \\vec{b}_1 = 2\\pi\\frac{\\vec{a}_2\\times\\vec{a}_3}{\\vec{a}_1\\cdot(\\vec{a}_2\\times\\vec{a}_3)}$$" }
+        ],
+        notes: [
+          { id: "net_n1", chapter: "Quantum Mechanics", title: "Quantum Mechanics Complete Notes (Ch 1–13) PDF", pages: "64 Pages", driveId: "REPLACE_WITH_PDF_ID" },
+          { id: "net_n2", chapter: "Classical Mechanics", title: "Classical Mechanics Lagrangian & Hamiltonian PDF", pages: "40 Pages", driveId: "REPLACE_WITH_PDF_ID" },
+          { id: "net_n3", chapter: "Electrodynamics", title: "Electrodynamics & Waveguides Notes PDF", pages: "38 Pages", driveId: "REPLACE_WITH_PDF_ID" },
+          { id: "net_n4", chapter: "Mathematical Physics", title: "Mathematical Physics Special Functions & Residues PDF", pages: "42 Pages", driveId: "REPLACE_WITH_PDF_ID" },
+          { id: "net_n5", chapter: "Statistical Mechanics", title: "Statistical Mechanics Ensembles & Distributions PDF", pages: "34 Pages", driveId: "REPLACE_WITH_PDF_ID" },
+          { id: "net_n6", chapter: "Solid State Physics & Electronics", title: "Solid State Physics & Electronics Revision PDF", pages: "36 Pages", driveId: "REPLACE_WITH_PDF_ID" }
+        ]
+      },
+      // ===================================================================
+      // TRACK 2: JEE / NEET / MHT-CET (NCERT + Maharashtra HSC Curriculum)
+      // ===================================================================
+      neet_jee: {
+        label: "JEE / NEET / MHT-CET",
+        chapters: [
+          "All",
+          "Mechanics (Class 11)",
+          "Properties of Matter, Thermal & Oscillations (Class 11)",
+          "Electromagnetism (Class 12)",
+          "Optics (Class 12)",
+          "Modern Physics & Electronics (Class 12)"
+        ],
+        lectures: [
+          // 1. Mechanics (Class 11) - 10 Chapters
+          {
+            id: "jnc_mec_1",
+            chapter: "Mechanics (Class 11)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 1: Units, Dimensions & Error Analysis",
+            duration: "38 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Dimensional homogeneity & checking physical equations",
+              "Percentage error propagation in sums, products & powers",
+              "Significant figures & Vernier Calipers / Screw Gauge least count"
+            ]
+          },
+          {
+            id: "jnc_mec_2",
+            chapter: "Mechanics (Class 11)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 2: Vectors & Mathematical Tools",
+            duration: "42 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Triangle & parallelogram laws of vector addition",
+              "Dot product (projections/work) and cross product (torque/area)",
+              "Basic differentiation & integration tools for kinematics"
+            ]
+          },
+          {
+            id: "jnc_mec_3",
+            chapter: "Mechanics (Class 11)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 3: Motion in a Straight Line (1D)",
+            duration: "45 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Slope & area interpretations for x-t, v-t and a-t graphs",
+              "Equations of uniformly accelerated motion & motion under gravity",
+              "Relative velocity in 1D & stopping distance shortcuts"
+            ]
+          },
+          {
+            id: "jnc_mec_4",
+            chapter: "Mechanics (Class 11)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 4: Motion in a Plane (Projectile & Circular Motion)",
+            duration: "50 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Trajectory equation, time of flight, height & range formulas",
+              "River-swimmer & rain-man 2D relative velocity",
+              "Centripetal & tangential acceleration in circular motion"
+            ]
+          },
+          {
+            id: "jnc_mec_5",
+            chapter: "Mechanics (Class 11)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 5: Newton's Laws of Motion & Free Body Diagrams",
+            duration: "48 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Drawing accurate FBDs for blocks, wedges & pulleys",
+              "String constraint relations for movable pulleys",
+              "Pseudo force applications in non-inertial frames"
+            ]
+          },
+          {
+            id: "jnc_mec_6",
+            chapter: "Mechanics (Class 11)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 6: Friction & Banking of Roads",
+            duration: "44 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Static vs. kinetic friction & angle of repose",
+              "Two-block friction systems & minimum pulling force",
+              "Maximum safe speed on banked curved roads (MHT-CET focus)"
+            ]
+          },
+          {
+            id: "jnc_mec_7",
+            chapter: "Mechanics (Class 11)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 7: Work, Energy & Power",
+            duration: "46 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Work-energy theorem for variable & conservative forces",
+              "Potential energy curves & stable/unstable equilibrium",
+              "Vertical circular motion minimum speeds & power P = F·v"
+            ]
+          },
+          {
+            id: "jnc_mec_8",
+            chapter: "Mechanics (Class 11)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 8: Centre of Mass, Momentum & Collisions",
+            duration: "47 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Centre of mass of discrete & continuous bodies (cavity method)",
+              "Conservation of linear momentum & impulse",
+              "Elastic & inelastic collisions with coefficient of restitution e"
+            ]
+          },
+          {
+            id: "jnc_mec_9",
+            chapter: "Mechanics (Class 11)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 9: Rotational Motion (Torque, MI & Rolling)",
+            duration: "56 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Parallel & perpendicular axes theorems for moment of inertia",
+              "Torque τ = Iα & angular momentum conservation",
+              "Pure rolling on inclined planes (acceleration & kinetic energy)"
+            ]
+          },
+          {
+            id: "jnc_mec_10",
+            chapter: "Mechanics (Class 11)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 10: Gravitation & Satellite Motion",
+            duration: "44 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Variation of g with altitude, depth & Earth's rotation",
+              "Gravitational potential, orbital velocity & escape velocity",
+              "Kepler's three laws & binding energy of satellites"
+            ]
+          },
+
+          // 2. Properties of Matter, Thermal & Oscillations (Class 11) - 8 Chapters
+          {
+            id: "jnc_pm_1",
+            chapter: "Properties of Matter, Thermal & Oscillations (Class 11)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 1: Mechanical Properties of Solids (Elasticity)",
+            duration: "36 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Stress-strain curve, yield point & breaking stress",
+              "Young's, Bulk & Shear moduli + Poisson's ratio",
+              "Elastic potential energy density u = ½ × stress × strain"
+            ]
+          },
+          {
+            id: "jnc_pm_2",
+            chapter: "Properties of Matter, Thermal & Oscillations (Class 11)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 2: Mechanical Properties of Fluids (Hydrostatics & Viscosity)",
+            duration: "48 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Pascal's law, Archimedes' principle & buoyancy",
+              "Equation of continuity & Bernoulli's theorem applications",
+              "Stokes' law & terminal velocity in viscous fluids"
+            ]
+          },
+          {
+            id: "jnc_pm_3",
+            chapter: "Properties of Matter, Thermal & Oscillations (Class 11)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 3: Surface Tension (MHT-CET / JEE Focus)",
+            duration: "40 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Surface energy vs. surface tension relation (E = T × ΔA)",
+              "Excess pressure inside liquid drops & soap bubbles",
+              "Angle of contact & capillary rise h = 2T cosθ / (rρg)"
+            ]
+          },
+          {
+            id: "jnc_pm_4",
+            chapter: "Properties of Matter, Thermal & Oscillations (Class 11)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 4: Thermal Properties of Matter & Calorimetry",
+            duration: "42 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Linear, areal & volumetric thermal expansion coefficients",
+              "Calorimetry principle of mixtures & latent heat",
+              "Thermal conduction, thermal resistance & series/parallel rods"
+            ]
+          },
+          {
+            id: "jnc_pm_5",
+            chapter: "Properties of Matter, Thermal & Oscillations (Class 11)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 5: Thermodynamics & Heat Engines",
+            duration: "50 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "First law of thermodynamics & sign convention",
+              "Work done in isothermal, adiabatic, isobaric & isochoric processes",
+              "Carnot engine efficiency & refrigerator coefficient of performance"
+            ]
+          },
+          {
+            id: "jnc_pm_6",
+            chapter: "Properties of Matter, Thermal & Oscillations (Class 11)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 6: Kinetic Theory of Gases & Radiation",
+            duration: "46 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "RMS, average & most probable speeds of gas molecules",
+              "Degrees of freedom, equipartition & Cp/Cv ratio (γ)",
+              "Stefan-Boltzmann law, Wien's displacement & Newton's cooling law"
+            ]
+          },
+          {
+            id: "jnc_pm_7",
+            chapter: "Properties of Matter, Thermal & Oscillations (Class 11)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 7: Oscillations (SHM)",
+            duration: "49 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Displacement, velocity & acceleration phase relations in SHM",
+              "Kinetic, potential & total energy conservation in SHM",
+              "Simple pendulum, spring combinations & physical pendulum"
+            ]
+          },
+          {
+            id: "jnc_pm_8",
+            chapter: "Properties of Matter, Thermal & Oscillations (Class 11)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 8: Mechanical Waves & Superposition / Sound",
+            duration: "52 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Wave equation, wave speed in strings & Laplace's sound formula",
+              "Standing waves in strings & open/closed organ pipes",
+              "Beats frequency & Doppler effect for sound waves"
+            ]
+          },
+
+          // 3. Electromagnetism (Class 12) - 8 Chapters
+          {
+            id: "jnc_em_1",
+            chapter: "Electromagnetism (Class 12)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 1: Electrostatics (Coulomb's Law, Field & Gauss's Law)",
+            duration: "50 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Coulomb's law & principle of superposition",
+              "Electric field lines & continuous charge distributions",
+              "Gauss's law flux applications for shells, cylinders & sheets"
+            ]
+          },
+          {
+            id: "jnc_em_2",
+            chapter: "Electromagnetism (Class 12)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 2: Electrostatic Potential, Dipole & Capacitance",
+            duration: "52 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Potential-field relation E = -dV/dr & equipotential surfaces",
+              "Electric dipole torque & potential energy in uniform E-field",
+              "Parallel plate capacitors, dielectrics & energy stored"
+            ]
+          },
+          {
+            id: "jnc_em_3",
+            chapter: "Electromagnetism (Class 12)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 3: Current Electricity (Ohm's Law, Kirchhoff & Circuits)",
+            duration: "48 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Drift velocity, mobility & temperature dependence of resistivity",
+              "KCL/KVL, nodal analysis & Wheatstone bridge symmetry",
+              "Meter bridge, potentiometer & galvanometer conversion"
+            ]
+          },
+          {
+            id: "jnc_em_4",
+            chapter: "Electromagnetism (Class 12)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 4: Moving Charges & Magnetism (Biot-Savart, Ampere & Lorentz Force)",
+            duration: "54 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Biot-Savart law for straight wire, circular loop & axis",
+              "Ampere's circuital law for solenoid & toroid",
+              "Lorentz force, helical trajectory & force between parallel wires"
+            ]
+          },
+          {
+            id: "jnc_em_5",
+            chapter: "Electromagnetism (Class 12)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 5: Magnetism & Matter (Earth's Magnetism & Materials)",
+            duration: "38 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Magnetic dipole moment & bar magnet torque/potential energy",
+              "Earth's magnetic elements (dip, declination & horizontal component)",
+              "Dia-, para- & ferromagnetic properties + Curie's law"
+            ]
+          },
+          {
+            id: "jnc_em_6",
+            chapter: "Electromagnetism (Class 12)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 6: Electromagnetic Induction (Faraday, Lenz & Inductance)",
+            duration: "46 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Faraday's law of induced EMF & Lenz's law polarity rules",
+              "Motional EMF (BLv) in translating & rotating rods",
+              "Self/mutual inductance & magnetic energy density B²/(2μ₀)"
+            ]
+          },
+          {
+            id: "jnc_em_7",
+            chapter: "Electromagnetism (Class 12)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 7: Alternating Current (LCR Circuits & Resonance)",
+            duration: "48 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "RMS/average values & phasor diagrams for R, L, C circuits",
+              "Series LCR impedance, resonant frequency & Q-factor",
+              "Average power, power factor cosφ & transformer efficiency"
+            ]
+          },
+          {
+            id: "jnc_em_8",
+            chapter: "Electromagnetism (Class 12)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 8: Electromagnetic Waves",
+            duration: "32 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Displacement current & Maxwell's equations overview",
+              "Transverse nature, E/B = c & EM wave energy density",
+              "Electromagnetic spectrum frequency/wavelength order"
+            ]
+          },
+
+          // 4. Optics (Class 12) - 5 Chapters
+          {
+            id: "jnc_opt_1",
+            chapter: "Optics (Class 12)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 1: Reflection & Spherical Mirrors",
+            duration: "40 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Cartesian sign convention for plane & spherical mirrors",
+              "Mirror formula, linear magnification & longitudinal magnification",
+              "Number of images formed by inclined plane mirrors"
+            ]
+          },
+          {
+            id: "jnc_opt_2",
+            chapter: "Optics (Class 12)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 2: Refraction, Prisms & Total Internal Reflection",
+            duration: "45 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Snell's law, apparent depth & lateral shift in glass slabs",
+              "Critical angle & Total Internal Reflection (optical fibers)",
+              "Prism minimum deviation formula & angular dispersion"
+            ]
+          },
+          {
+            id: "jnc_opt_3",
+            chapter: "Optics (Class 12)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 3: Lenses & Optical Instruments",
+            duration: "48 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Lens maker's formula, thin lens equation & power in diopters",
+              "Combination of thin lenses & silvering of a lens",
+              "Magnifying power of simple microscope, compound microscope & telescope"
+            ]
+          },
+          {
+            id: "jnc_opt_4",
+            chapter: "Optics (Class 12)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 4: Huygens' Principle & Interference (YDSE)",
+            duration: "46 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Wavefronts, coherent sources & path-phase difference relation",
+              "Young's double slit fringe width β = λD/d & intensity ratio",
+              "Shift of fringe pattern when thin glass slab is inserted"
+            ]
+          },
+          {
+            id: "jnc_opt_5",
+            chapter: "Optics (Class 12)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 5: Diffraction & Polarization",
+            duration: "42 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Single slit Fraunhofer diffraction & central maximum width",
+              "Resolving power of microscope & telescope",
+              "Malus's law & Brewster's law of polarization"
+            ]
+          },
+
+          // 5. Modern Physics & Electronics (Class 12) - 5 Chapters
+          {
+            id: "jnc_mod_1",
+            chapter: "Modern Physics & Electronics (Class 12)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 1: Dual Nature of Radiation & Matter (Photoelectric Effect)",
+            duration: "40 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Einstein's photoelectric equation & stopping potential graphs",
+              "Effect of intensity vs. frequency on photocurrent & Kmax",
+              "de Broglie wavelength for accelerated electrons & particles"
+            ]
+          },
+          {
+            id: "jnc_mod_2",
+            chapter: "Modern Physics & Electronics (Class 12)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 2: Atoms & Bohr Model (Hydrogen Spectrum)",
+            duration: "42 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Bohr's radius, velocity & energy level scaling with n and Z",
+              "Rydberg formula for Lyman, Balmer, Paschen & Brackett series",
+              "Excitation & ionization potentials of hydrogen-like ions"
+            ]
+          },
+          {
+            id: "jnc_mod_3",
+            chapter: "Modern Physics & Electronics (Class 12)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 3: Nuclei, Radioactivity, Fission & Fusion",
+            duration: "44 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Nuclear radius R = R₀A^(1/3), mass defect & binding energy/nucleon",
+              "Radioactive decay law, half-life & mean life relations",
+              "Alpha, beta & gamma decay equations + Q-value calculations"
+            ]
+          },
+          {
+            id: "jnc_mod_4",
+            chapter: "Modern Physics & Electronics (Class 12)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 4: Semiconductors, Diodes & Transistors",
+            duration: "48 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Intrinsic vs. extrinsic (n-type & p-type) semiconductors",
+              "p-n junction diode forward/reverse bias & rectifiers",
+              "Zener diode voltage regulator, LED, photodiode & transistor basics"
+            ]
+          },
+          {
+            id: "jnc_mod_5",
+            chapter: "Modern Physics & Electronics (Class 12)",
+            exam: "JEE / NEET / MHT-CET",
+            title: "Ch 5: Logic Gates & Electronic Devices",
+            duration: "36 min",
+            youtubeId: "REPLACE_WITH_ID",
+            takeaways: [
+              "Truth tables for AND, OR, NOT, NAND, NOR & XOR gates",
+              "Universal gate conversions (NAND-only & NOR-only circuits)",
+              "Boolean algebra simplification using De Morgan's theorems"
+            ]
+          }
+        ],
+        quizzes: [
+          {
+            id: "jnc_q1",
+            chapter: "Mechanics (Class 11)",
+            exam: "MHT-CET PYQ",
+            question: "The maximum safe speed $v_{\\max}$ of a vehicle on a frictionless banked curved road of radius $r$ and banking angle $\\theta$ is:",
+            options: [
+              "$\\sqrt{rg\\sin\\theta}$",
+              "$\\sqrt{rg\\tan\\theta}$",
+              "$\\sqrt{rg\\cos\\theta}$",
+              "$\\sqrt{\\dfrac{rg}{\\tan\\theta}}$"
+            ],
+            correct: 1,
+            solution: "For a smooth (frictionless) banked road, $N\\cos\\theta = mg$ and $N\\sin\\theta = \\dfrac{mv^2}{r}$. Dividing gives $\\tan\\theta = \\dfrac{v^2}{rg} \\Rightarrow v_{\\max} = \\sqrt{rg\\tan\\theta}$."
+          },
+          {
+            id: "jnc_q2",
+            chapter: "Properties of Matter, Thermal & Oscillations (Class 11)",
+            exam: "MHT-CET / JEE PYQ",
+            question: "The excess pressure inside a spherical soap bubble of radius $R$ and surface tension $T$ is:",
+            options: [
+              "$\\dfrac{2T}{R}$",
+              "$\\dfrac{4T}{R}$",
+              "$\\dfrac{T}{R}$",
+              "$\\dfrac{T}{2R}$"
+            ],
+            correct: 1,
+            solution: "A soap bubble has two free liquid surfaces (inner and outer), so the excess pressure is $\\Delta P = \\dfrac{4T}{R}$ (compared to $\\dfrac{2T}{R}$ for a liquid drop)."
+          },
+          {
+            id: "jnc_q3",
+            chapter: "Electromagnetism (Class 12)",
+            exam: "NEET PYQ",
+            question: "At resonance in a series LCR circuit connected to an AC source, the impedance $Z$ equals:",
+            options: [
+              "$R$",
+              "$\\sqrt{R^2 + X_L^2}$",
+              "$X_L + X_C$",
+              "Zero"
+            ],
+            correct: 0,
+            solution: "At resonance, $X_L = X_C$, so $Z = \\sqrt{R^2 + (X_L - X_C)^2} = R$ (minimum impedance, maximum current)."
+          },
+          {
+            id: "jnc_q4",
+            chapter: "Optics (Class 12)",
+            exam: "JEE Main PYQ",
+            question: "In Young's double slit experiment (YDSE), if the distance between the slits $d$ is halved and the screen distance $D$ is doubled, the fringe width $\\beta$ becomes:",
+            options: [
+              "Unchanged",
+              "Doubled ($2\\beta$)",
+              "Four times ($4\\beta$)",
+              "Halved ($\\beta/2$)"
+            ],
+            correct: 2,
+            solution: "Since $\\beta = \\dfrac{\\lambda D}{d}$, replacing $D \\to 2D$ and $d \\to d/2$ yields $\\beta' = \\dfrac{\\lambda(2D)}{d/2} = 4\\beta$."
+          },
+          {
+            id: "jnc_q5",
+            chapter: "Modern Physics & Electronics (Class 12)",
+            exam: "NEET / MHT-CET PYQ",
+            question: "According to De Morgan's theorem, $\\overline{A + B}$ is equivalent to:",
+            options: [
+              "$\\bar{A} + \\bar{B}$",
+              "$\\bar{A} \\cdot \\bar{B}$",
+              "$A \\cdot B$",
+              "$\\overline{A \\cdot B}$"
+            ],
+            correct: 1,
+            solution: "De Morgan's first theorem states that the complement of an OR operation equals the AND of the complements: $\\overline{A + B} = \\bar{A} \\cdot \\bar{B}$."
+          }
+        ],
+        formulas: [
+          { id: "jnc_f1", chapter: "Mechanics (Class 11)", title: "Projectile Range & Banking of Roads", latex: "$$R = \\frac{u^2 \\sin 2\\theta}{g}, \\qquad v = \\sqrt{rg\\tan\\theta}$$" },
+          { id: "jnc_f2", chapter: "Mechanics (Class 11)", title: "Pure Rolling Acceleration on Incline", latex: "$$a = \\frac{g\\sin\\theta}{1 + \\frac{I}{mR^2}}, \\qquad v_{\\text{esc}} = \\sqrt{\\frac{2GM}{R}}$$" },
+          { id: "jnc_f3", chapter: "Properties of Matter, Thermal & Oscillations (Class 11)", title: "Capillary Rise & Soap Bubble Excess Pressure", latex: "$$h = \\frac{2T\\cos\\theta}{r\\rho g}, \\qquad \\Delta P_{\\text{bubble}} = \\frac{4T}{R}$$" },
+          { id: "jnc_f4", chapter: "Properties of Matter, Thermal & Oscillations (Class 11)", title: "SHM Time Period & Carnot Efficiency", latex: "$$T = 2\\pi\\sqrt{\\frac{l}{g}}, \\qquad \\eta = 1 - \\frac{T_C}{T_H}$$" },
+          { id: "jnc_f5", chapter: "Electromagnetism (Class 12)", title: "Gauss's Law & Series LCR Resonance", latex: "$$\\oint \\vec{E}\\cdot d\\vec{A} = \\frac{q_{\\text{enc}}}{\\varepsilon_0}, \\qquad \\omega_0 = \\frac{1}{\\sqrt{LC}}$$" },
+          { id: "jnc_f6", chapter: "Optics (Class 12)", title: "Lens Maker's Formula & YDSE Fringe Width", latex: "$$\\frac{1}{f} = (n-1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right), \\qquad \\beta = \\frac{\\lambda D}{d}$$" },
+          { id: "jnc_f7", chapter: "Modern Physics & Electronics (Class 12)", title: "Photoelectric Eq. & de Broglie Wavelength", latex: "$$eV_0 = h\\nu - \\phi_0, \\qquad \\lambda = \\frac{h}{\\sqrt{2meV}}$$" },
+          { id: "jnc_f8", chapter: "Modern Physics & Electronics (Class 12)", title: "Radioactive Decay & Half-Life", latex: "$$N = N_0 e^{-\\lambda t}, \\qquad T_{1/2} = \\frac{\\ln 2}{\\lambda} \\approx \\frac{0.693}{\\lambda}$$" }
+        ],
+        notes: [
+          { id: "jnc_n1", chapter: "Mechanics (Class 11)", title: "Class 11 Mechanics Complete Formula & PYQ Notes PDF", pages: "34 Pages", driveId: "REPLACE_WITH_PDF_ID" },
+          { id: "jnc_n2", chapter: "Properties of Matter, Thermal & Oscillations (Class 11)", title: "Fluids, Surface Tension, Thermal & SHM Notes PDF", pages: "28 Pages", driveId: "REPLACE_WITH_PDF_ID" },
+          { id: "jnc_n3", chapter: "Electromagnetism (Class 12)", title: "Electrostatics, Current, Magnetism, EMI & AC PDF", pages: "38 Pages", driveId: "REPLACE_WITH_PDF_ID" },
+          { id: "jnc_n4", chapter: "Optics (Class 12)", title: "Ray & Wave Optics Sign Convention & YDSE Notes PDF", pages: "22 Pages", driveId: "REPLACE_WITH_PDF_ID" },
+          { id: "jnc_n5", chapter: "Modern Physics & Electronics (Class 12)", title: "Dual Nature, Atoms, Nuclei & Logic Gates Notes PDF", pages: "24 Pages", driveId: "REPLACE_WITH_PDF_ID" }
+        ]
+      }
+    };
+
+    // =====================================================================
+    // APPLICATION STATE (PERSISTED IN LOCALSTORAGE)
+    // =====================================================================
+    const STORAGE_KEY = "physics_dr_somnath_v2";
+    let state = {
+      track: "neet_jee",
+      tab: "lectures",
+      chapter: "All",
+      completedLectures: [],
+      bookmarkedFormulas: [],
+      showBookmarkedOnly: false,
+      quizAnswers: {}, // { questionId: selectedOptionIndex }
+      activeLectureId: null
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) state = { ...state, ...JSON.parse(saved) };
+      } catch (e) {
+        console.warn("LocalStorage load error:", e);
+      }
+      // Fallback to a valid track if saved track is missing in APP_DATA
+      if (!APP_DATA[state.track]) {
+        state.track = APP_DATA.neet_jee ? "neet_jee" : Object.keys(APP_DATA)[0];
+        state.chapter = "All";
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("LocalStorage save error:", e);
+      }
+    }
+
+    function renderMath(el) {
+      if (window.renderMathInElement && el) {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      el.className = "bg-slateDark-800 text-white text-xs font-semibold px-4 py-2.5 rounded-xl border border-blue-500/40 shadow-lg flex items-center gap-2 transition-all duration-300";
+      el.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i><span>${msg}</span>`;
+      box.appendChild(el);
+      lucide.createIcons();
+      setTimeout(() => {
+        el.style.opacity = "0";
+        setTimeout(() => el.remove(), 300);
+      }, 2200);
+    }
+
+    // =====================================================================
+    // NAVIGATION, TRACK & FILTER RENDERING
+    // =====================================================================
+    function switchTrack(trackKey) {
+      if (!APP_DATA[trackKey]) {
+        showToast("This track is not loaded in APP_DATA yet.");
+        return;
+      }
+      state.track = trackKey;
+      state.chapter = "All";
+      saveState();
+      renderAll();
+      showToast(`Switched to ${APP_DATA[trackKey].label}`);
+    }
+
+    function switchTab(tabKey) {
+      state.tab = tabKey;
+      saveState();
+      updateTabUI();
+      document.querySelectorAll(".tab-view").forEach(v => v.classList.add("hidden"));
+      const active = document.getElementById(`view-${tabKey}`);
+      if (active) {
+        active.classList.remove("hidden");
+        renderMath(active);
+      }
+      lucide.createIcons();
+    }
+
+    function selectChapter(chapterName) {
+      state.chapter = chapterName;
+      renderChapterFilters();
+      renderLectures();
+      renderQuiz();
+      renderFormulas();
+      renderNotes();
+    }
+
+    function updateHeaderUI() {
+      const netBtn = document.getElementById("track-btn-net_set");
+      const njBtn = document.getElementById("track-btn-neet_jee");
+      const isNet = state.track === "net_set";
+
+      netBtn.className = `flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
+        isNet ? "bg-blue-600 text-white shadow-sm" : "text-slate-400 hover:text-white"
+      }`;
+      njBtn.className = `flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
+        !isNet ? "bg-blue-600 text-white shadow-sm" : "text-slate-400 hover:text-white"
+      }`;
+
+      const trackData = APP_DATA[state.track] || APP_DATA.neet_jee;
+      const trackLectures = trackData ? trackData.lectures : [];
+      const doneCount = trackLectures.filter(l => state.completedLectures.includes(l.id)).length;
+      document.getElementById("headerProgressCount").textContent = `${doneCount}/${trackLectures.length}`;
+      document.getElementById("trackBadgeLabel").textContent = trackData ? `${trackData.label} Track` : "Track";
+    }
+
+    function updateTabUI() {
+      ["lectures", "quiz", "formulas", "notes"].forEach(t => {
+        const active = state.tab === t;
+        const dBtn = document.getElementById(`desk-tab-${t}`);
+        const mBtn = document.getElementById(`mob-tab-${t}`);
+        if (dBtn) {
+          dBtn.className = `desk-tab-btn flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all ${
+            active ? "bg-blue-600 text-white shadow-sm" : "text-slate-400 hover:text-white hover:bg-slateDark-800"
+          }`;
+        }
+        if (mBtn) {
+          mBtn.className = `mob-tab-btn flex flex-col items-center py-1.5 rounded-xl text-[10px] font-bold transition-all ${
+            active ? "bg-blue-600/20 text-blue-400" : "text-slate-400"
+          }`;
+        }
+      });
+    }
+
+    function renderChapterFilters() {
+      const container = document.getElementById("chapterFilters");
+      const trackData = APP_DATA[state.track];
+      const chapters = trackData && trackData.chapters ? trackData.chapters : ["All"];
+      container.innerHTML = chapters.map(ch => {
+        const active = state.chapter === ch;
+        return `
+          <button
+            onclick="selectChapter('${ch}')"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap border transition-all ${
+              active
+                ? "bg-indigo-600 text-white border-indigo-500 shadow-sm"
+                : "bg-slateDark-950 text-slate-300 border-slate-800 hover:border-slate-600 hover:text-white"
+            }"
+          >
+            ${ch}
+          </button>
+        `;
+      }).join("");
+    }
+
+    // =====================================================================
+    // RENDER: VIDEO LECTURES & MODAL
+    // =====================================================================
+    function renderLectures() {
+      const grid = document.getElementById("lecturesGrid");
+      let list = APP_DATA[state.track].lectures;
+      if (state.chapter !== "All") list = list.filter(l => l.chapter === state.chapter);
+
+      grid.innerHTML = list.map(lec => {
+        const done = state.completedLectures.includes(lec.id);
+        return `
+          <article class="bg-slateDark-900 rounded-2xl p-4 sm:p-5 border ${
+            done ? "border-emerald-500/40" : "border-slate-800"
+          } flex flex-col justify-between gap-4 hover:border-blue-500/50 transition-all shadow-sm">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                  ${lec.chapter}
+                </span>
+                ${done
+                  ? `<span class="flex items-center gap-1 text-[11px] font-bold text-emerald-400"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Done</span>`
+                  : `<span class="flex items-center gap-1 text-[11px] text-slate-400"><i data-lucide="clock" class="w-3.5 h-3.5"></i> ${lec.duration}</span>`
+                }
+              </div>
+              <h3 class="font-display font-bold text-sm sm:text-base text-white leading-snug">${lec.title}</h3>
+              <p class="text-xs text-slate-400">${lec.exam} • Dr. Somnath</p>
+            </div>
+            <button
+              onclick="openVideoModal('${lec.id}')"
+              class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white transition-colors"
+            >
+              <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+              Watch Lecture
+            </button>
+          </article>
+        `;
+      }).join("");
+      lucide.createIcons();
+    }
+
+    function openVideoModal(lecId) {
+      const lec = APP_DATA[state.track].lectures.find(l => l.id === lecId);
+      if (!lec) return;
+      state.activeLectureId = lecId;
+
+      document.getElementById("modalChapterTag").textContent = lec.chapter;
+      document.getElementById("modalTitle").textContent = lec.title;
+      document.getElementById("modalExamBadge").textContent = lec.exam;
+      document.getElementById("modalDuration").innerHTML = `<i data-lucide="clock" class="w-3.5 h-3.5"></i> ${lec.duration}`;
+      document.getElementById("modalIframe").src = `https://www.youtube.com/embed/${lec.youtubeId}`;
+      document.getElementById("modalTakeaways").innerHTML = lec.takeaways.map(t =>
+        `<li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5"></i><span>${t}</span></li>`
+      ).join("");
+
+      updateModalCompleteBtn();
+      const modal = document.getElementById("videoModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      lucide.createIcons();
+    }
+
+    function closeVideoModal() {
+      const modal = document.getElementById("videoModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.getElementById("modalIframe").src = "";
+      state.activeLectureId = null;
+    }
+
+    function updateModalCompleteBtn() {
+      const btn = document.getElementById("modalCompleteBtn");
+      const done = state.completedLectures.includes(state.activeLectureId);
+      btn.className = `flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+        done
+          ? "bg-emerald-600 hover:bg-emerald-500 text-white"
+          : "bg-slateDark-800 hover:bg-slate-700 text-slate-200 border border-slate-600"
+      }`;
+      btn.innerHTML = done
+        ? `<i data-lucide="check-circle-2" class="w-4 h-4"></i> Completed`
+        : `<i data-lucide="circle" class="w-4 h-4"></i> Mark as Completed`;
+      lucide.createIcons();
+    }
+
+    function toggleCurrentLectureComplete() {
+      const id = state.activeLectureId;
+      if (!id) return;
+      const idx = state.completedLectures.indexOf(id);
+      if (idx > -1) {
+        state.completedLectures.splice(idx, 1);
+      } else {
+        state.completedLectures.push(id);
+        showToast("Lecture marked as completed!");
+      }
+      saveState();
+      updateModalCompleteBtn();
+      updateHeaderUI();
+      renderLectures();
+    }
+
+    // =====================================================================
+    // RENDER: PYQ QUIZ ENGINE
+    // =====================================================================
+    function renderQuiz() {
+      const listEl = document.getElementById("quizList");
+      let quizzes = APP_DATA[state.track].quizzes;
+      if (state.chapter !== "All") {
+        const filtered = quizzes.filter(q => q.chapter === state.chapter);
+        if (filtered.length > 0) quizzes = filtered;
+      }
+
+      // Score calculation for current track
+      const allTrackQuizzes = APP_DATA[state.track].quizzes;
+      let attempted = 0, correct = 0;
+      allTrackQuizzes.forEach(q => {
+        if (state.quizAnswers[q.id] !== undefined) {
+          attempted++;
+          if (state.quizAnswers[q.id] === q.correct) correct++;
+        }
+      });
+      document.getElementById("quizScoreText").textContent = `${correct}/${attempted}`;
+
+      listEl.innerHTML = quizzes.map((q, qi) => {
+        const chosen = state.quizAnswers[q.id];
+        const answered = chosen !== undefined;
+        const letters = ["A", "B", "C", "D"];
+
+        const optionsHtml = q.options.map((opt, idx) => {
+          let cls = "bg-slateDark-950 border-slate-800 text-slate-200 hover:border-blue-500/60";
+          if (answered) {
+            if (idx === q.correct) cls = "bg-emerald-500/15 border-emerald-500 text-emerald-200";
+            else if (idx === chosen) cls = "bg-rose-500/15 border-rose-500 text-rose-200";
+            else cls = "bg-slateDark-950/60 border-slate-800/60 text-slate-500";
+          }
+          return `
+            <button
+              onclick="answerQuiz('${q.id}', ${idx})"
+              ${answered ? "disabled" : ""}
+              class="w-full text-left p-3 rounded-xl border transition-all flex items-center gap-3 ${cls}"
+            >
+              <span class="w-7 h-7 rounded-lg bg-slateDark-800 border border-slate-700 flex items-center justify-center font-bold text-xs flex-shrink-0">
+                ${letters[idx]}
+              </span>
+              <span class="text-sm">${opt}</span>
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <div class="bg-slateDark-900 rounded-2xl p-4 sm:p-5 border border-slate-800 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-blue-500/15 text-blue-300 border border-blue-500/30">${q.exam}</span>
+              <span class="text-xs font-medium text-slate-400">${q.chapter}</span>
+            </div>
+            <div class="text-sm sm:text-base font-semibold text-white leading-relaxed">
+              <span class="text-blue-400 font-bold mr-1">Q${qi + 1}.</span> ${q.question}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optionsHtml}</div>
+            ${answered ? `
+              <details open class="bg-indigo-500/10 border border-indigo-500/30 rounded-xl p-3.5 text-xs sm:text-sm text-slate-200">
+                <summary class="font-bold text-indigo-300 cursor-pointer mb-1.5">Step-by-Step Solution</summary>
+                <p class="leading-relaxed">${q.solution}</p>
+              </details>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+      renderMath(listEl);
+    }
+
+    function answerQuiz(qId, optionIdx) {
+      if (state.quizAnswers[qId] !== undefined) return;
+      state.quizAnswers[qId] = optionIdx;
+      saveState();
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      APP_DATA[state.track].quizzes.forEach(q => delete state.quizAnswers[q.id]);
+      saveState();
+      renderQuiz();
+      showToast("Quiz answers cleared for this track");
+    }
+
+    // =====================================================================
+    // RENDER: SEARCHABLE FORMULA SHEETS
+    // =====================================================================
+    function toggleBookmarkFilter() {
+      state.showBookmarkedOnly = !state.showBookmarkedOnly;
+      const btn = document.getElementById("bookmarkOnlyBtn");
+      btn.className = `flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition-all ${
+        state.showBookmarkedOnly
+          ? "bg-amber-500/20 text-amber-300 border-amber-500/40"
+          : "bg-slateDark-800 text-slate-300 border-slate-700 hover:bg-slate-700"
+      }`;
+      renderFormulas();
+    }
+
+    function toggleFormulaBookmark(fId) {
+      const idx = state.bookmarkedFormulas.indexOf(fId);
+      if (idx > -1) state.bookmarkedFormulas.splice(idx, 1);
+      else state.bookmarkedFormulas.push(fId);
+      saveState();
+      renderFormulas();
+    }
+
+    function copyLatex(raw) {
+      const clean = raw.replace(/\$\$/g, "").trim();
+      const ta = document.createElement("textarea");
+      ta.value = clean;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("LaTeX copied to clipboard!");
+      } catch (e) {
+        showToast("Could not copy LaTeX");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderFormulas() {
+      const grid = document.getElementById("formulasGrid");
+      const query = (document.getElementById("formulaSearchInput")?.value || "").toLowerCase().trim();
+      let list = APP_DATA[state.track].formulas;
+
+      if (state.chapter !== "All") list = list.filter(f => f.chapter === state.chapter);
+      if (state.showBookmarkedOnly) list = list.filter(f => state.bookmarkedFormulas.includes(f.id));
+      if (query) {
+        list = list.filter(f =>
+          f.title.toLowerCase().includes(query) || f.chapter.toLowerCase().includes(query)
+        );
+      }
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-slateDark-900 border border-slate-800 rounded-2xl p-8 text-center text-sm text-slate-400">No formulas match your filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(f => {
+        const saved = state.bookmarkedFormulas.includes(f.id);
+        const escaped = f.latex.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        return `
+          <div class="formula-card bg-slateDark-900 rounded-2xl p-4 border ${
+            saved ? "border-amber-500/40" : "border-slate-800"
+          } space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">${f.chapter}</span>
+              <div class="flex items-center gap-1">
+                <button onclick="copyLatex('${escaped}')" class="p-1.5 rounded-lg text-slate-400 hover:text-blue-400 hover:bg-slateDark-800" title="Copy LaTeX">
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                </button>
+                <button onclick="toggleFormulaBookmark('${f.id}')" class="p-1.5 rounded-lg ${saved ? "text-amber-400 bg-amber-500/10" : "text-slate-400 hover:text-amber-400 hover:bg-slateDark-800"}" title="Bookmark">
+                  <i data-lucide="bookmark" class="w-4 h-4 ${saved ? "fill-current" : ""}"></i>
+                </button>
+              </div>
+            </div>
+            <h3 class="font-display font-bold text-sm text-white">${f.title}</h3>
+            <div class="bg-slateDark-950 rounded-xl px-3 py-2.5 border border-slate-800 overflow-x-auto">
+              ${f.latex}
+            </div>
+          </div>
+        `;
+      }).join("");
+      lucide.createIcons();
+      renderMath(grid);
+    }
+
+    // =====================================================================
+    // RENDER: PDF NOTES (GOOGLE DRIVE PREVIEW LINKS)
+    // =====================================================================
+    function renderNotes() {
+      const grid = document.getElementById("notesGrid");
+      let list = APP_DATA[state.track].notes;
+      if (state.chapter !== "All") list = list.filter(n => n.chapter === state.chapter);
+
+      grid.innerHTML = list.map(n => `
+        <div class="bg-slateDark-900 rounded-2xl p-4 sm:p-5 border border-slate-800 flex flex-col justify-between gap-4 hover:border-indigo-500/50 transition-all">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-blue-500/15 text-blue-300 border border-blue-500/30">${n.chapter}</span>
+              <span class="text-xs text-slate-400">${n.pages}</span>
+            </div>
+            <h3 class="font-display font-bold text-sm text-white leading-snug">${n.title}</h3>
+          </div>
+          <a
+            href="https://drive.google.com/file/d/${n.driveId}/preview"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold bg-slateDark-800 hover:bg-indigo-600 text-white border border-slate-700 hover:border-indigo-500 transition-colors"
+          >
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            Open / Download PDF
+          </a>
+        </div>
+      `).join("");
+      lucide.createIcons();
+    }
+
+    function renderAll() {
+      updateHeaderUI();
+      updateTabUI();
+      renderChapterFilters();
+      renderLectures();
+      renderQuiz();
+      renderFormulas();
+      renderNotes();
+      switchTab(state.tab);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      renderAll();
+    });
+
+    window.addEventListener("load", () => {
+      renderMath(document.body);
+    });
+
+    // Register Service Worker for Offline PWA Support
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(err => {
+          console.warn("Service worker registration skipped:", err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
