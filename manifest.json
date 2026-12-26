@@ -1,6 +1,6 @@
 {
   "name": "Physics by Dr. Somnath",
-  "short_name": "Physics App",
+  "short_name": "Physics by Dr. Somnath",
   "description": "Physics lectures, PYQs, and formula sheets for NEET, JEE, MHT-CET, MH-SET, and CSIR-NET.",
   "start_url": "./index.html",
   "scope": "./",
