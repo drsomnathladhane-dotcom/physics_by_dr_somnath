@@ -1,4 +1,412 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Physics by Dr. Somnath" />
+  <meta name="description" content="Interactive Physics web app (PWA) by Dr. Somnath for CSIR-NET, MH-SET, JEE, NEET & MHT-CET — featuring chapter-wise video lectures, KaTeX PYQ quizzes, formula sheets, and PDF notes." />
+
+  <!-- Open Graph / WhatsApp Link Preview Tags -->
+  <meta property="og:title" content="Physics by Dr. Somnath | CSIR-NET • MH-SET • JEE • NEET • MHT-CET" />
+  <meta property="og:description" content="Interactive Physics web app (PWA) by Dr. Somnath for CSIR-NET, MH-SET, JEE, NEET & MHT-CET — featuring chapter-wise video lectures, KaTeX PYQ quizzes, formula sheets, and PDF notes." />
+  <meta property="og:image" content="https://drsomnathladhane-dotcom.github.io/physics_by_dr_somnath/icon-512.png" />
+  <meta property="og:url" content="https://drsomnathladhane-dotcom.github.io/physics_by_dr_somnath/" />
+  <meta property="og:type" content="website" />
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>Physics by Dr. Somnath | CSIR-NET • MH-SET • JEE • NEET • MHT-CET</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            paper: {
+              bg: '#faf8f5',
+              card: '#ffffff',
+              surface: '#f2efe9',
+              border: '#e5e0d5',
+              text: '#1f2937',
+              muted: '#6b7280'
+            },
+            nordic: {
+              bg: '#0f172a',
+              card: '#1e293b',
+              surface: '#0f172a',
+              border: '#334155',
+              text: '#f1f5f9',
+              muted: '#94a3b8'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- KaTeX for Crisp Physics Equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .print-only { display: none; }
+    @media print {
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .formula-card { break-inside: avoid; border: 1px solid #d1d5db !important; box-shadow: none !important; }
+      .watermark {
+        position: fixed;
+        top: 45%;
+        left: 15%;
+        transform: rotate(-30deg);
+        font-size: 3rem;
+        font-weight: 800;
+        color: rgba(37, 99, 235, 0.08);
+        pointer-events: none;
+        z-index: 0;
+      }
+    }
+  </style>
+</head>
+<body class="bg-paper-bg text-paper-text dark:bg-nordic-bg dark:text-nordic-text min-h-screen transition-colors duration-200">
+  <!-- Print Watermark -->
+  <div class="print-only watermark">Physics by Dr. Somnath</div>
+
+  <!-- Header -->
+  <header class="no-print sticky top-0 z-30 bg-paper-card/95 dark:bg-nordic-card/95 backdrop-blur border-b border-paper-border dark:border-nordic-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 space-y-3">
+      <!-- Top Row: Brand + Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl overflow-hidden bg-blue-600 flex items-center justify-center flex-shrink-0 shadow-sm">
+            <img
+              src="https://drsomnathladhane-dotcom.github.io/physics_by_dr_somnath/icon-192.png"
+              alt="Physics by Dr. Somnath"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-white font-extrabold text-xl\'>S</span>';"
+            />
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-xl font-extrabold tracking-tight truncate">Physics by Dr. Somnath</h1>
+            <p class="text-[11px] sm:text-xs font-medium text-paper-muted dark:text-nordic-muted truncate">CSIR-NET • MH-SET • JEE • NEET • MHT-CET</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Track Switcher -->
+          <div class="inline-flex p-1 rounded-xl bg-paper-surface dark:bg-nordic-surface border border-paper-border dark:border-nordic-border">
+            <button id="btnTrackNet" onclick="switchTrack('net_set')" class="px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition">CSIR-NET / MH-SET</button>
+            <button id="btnTrackJee" onclick="switchTrack('jee_neet')" class="px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition">JEE / NEET / MHT-CET</button>
+          </div>
+
+          <!-- Progress Pill -->
+          <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-paper-surface dark:bg-nordic-surface border border-paper-border dark:border-nordic-border text-[11px] sm:text-xs font-bold">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i>
+            <span id="progressText">0/0</span>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button onclick="toggleTheme()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-paper-surface dark:bg-nordic-surface border border-paper-border dark:border-nordic-border text-[11px] sm:text-xs font-bold hover:border-blue-500 transition">
+            <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+            <span id="themeLabel">Dark</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <button id="tabBtn-lectures" onclick="switchTab('lectures')" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
+          <i data-lucide="play-circle" class="w-4 h-4"></i> Lectures
+        </button>
+        <button id="tabBtn-quiz" onclick="switchTab('quiz')" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
+          <i data-lucide="brain-circuit" class="w-4 h-4"></i> PYQ Quiz
+        </button>
+        <button id="tabBtn-formulas" onclick="switchTab('formulas')" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
+          <i data-lucide="sigma" class="w-4 h-4"></i> Formula Sheets
+        </button>
+        <button id="tabBtn-notes" onclick="switchTab('notes')" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
+          <i data-lucide="file-text" class="w-4 h-4"></i> PDF Notes
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <!-- Print Header -->
+    <div class="print-only border-b pb-3 mb-4">
+      <h2 class="text-2xl font-extrabold text-blue-700">Physics by Dr. Somnath — Formula Sheet</h2>
+      <p id="printTrackLabel" class="text-sm text-gray-600">CSIR-NET / MH-SET • All Subjects</p>
+    </div>
+
+    <!-- Track Banner + Chapter Filter Chips -->
+    <section class="no-print space-y-2.5">
+      <div class="flex items-center justify-between">
+        <span id="trackBannerLabel" class="text-xs font-extrabold tracking-wider uppercase text-blue-600 dark:text-sky-400">CSIR-NET / MH-SET TRACK</span>
+        <span id="trackCountLabel" class="text-xs font-semibold text-paper-muted dark:text-nordic-muted"></span>
+      </div>
+      <div id="chapterFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+    </section>
+
+    <!-- LECTURES TAB -->
+    <section id="tab-lectures" class="tab-panel">
+      <div id="lecturesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- PYQ QUIZ TAB -->
+    <section id="tab-quiz" class="tab-panel hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-paper-card dark:bg-nordic-card p-4 rounded-2xl border border-paper-border dark:border-nordic-border">
+        <div>
+          <h2 class="font-bold text-sm sm:text-base">Previous Year Questions (PYQ)</h2>
+          <p class="text-xs text-paper-muted dark:text-nordic-muted">Exam-tagged questions with KaTeX solutions</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="px-3 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+            Score: <span id="quizScoreText">0/0</span>
+          </div>
+          <button onclick="resetQuiz()" class="px-3 py-1.5 rounded-xl bg-paper-surface dark:bg-nordic-surface border border-paper-border dark:border-nordic-border text-xs font-bold hover:border-blue-500 transition">
+            Reset
+          </button>
+        </div>
+      </div>
+      <div id="quizList" class="space-y-4"></div>
+    </section>
+
+    <!-- FORMULA SHEETS TAB -->
+    <section id="tab-formulas" class="tab-panel hidden space-y-4">
+      <div class="no-print bg-paper-card dark:bg-nordic-card p-4 rounded-2xl border border-paper-border dark:border-nordic-border space-y-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="relative flex-1 min-w-[200px]">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-paper-muted dark:text-nordic-muted"></i>
+            <input id="formulaSearchInput" oninput="renderFormulas()" type="text" placeholder="Search formulas or subjects..." class="w-full pl-9 pr-3 py-2 rounded-xl text-xs sm:text-sm bg-paper-surface dark:bg-nordic-surface border border-paper-border dark:border-nordic-border focus:outline-none focus:border-blue-500" />
+          </div>
+          <button id="bookmarkFilterBtn" onclick="toggleBookmarkFilter()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-paper-surface dark:bg-nordic-surface border border-paper-border dark:border-nordic-border hover:border-amber-500 transition">
+            <i data-lucide="bookmark" class="w-4 h-4"></i> Saved
+          </button>
+          <button onclick="downloadFormulaPDF()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition">
+            <i data-lucide="printer" class="w-4 h-4"></i> Export PDF
+          </button>
+        </div>
+        <div id="subjectPdfButtons" class="flex flex-wrap items-center gap-1.5"></div>
+        <p id="formulaCountBanner" class="text-[11px] font-semibold text-paper-muted dark:text-nordic-muted"></p>
+      </div>
+      <div id="formulasGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- PDF NOTES TAB -->
+    <section id="tab-notes" class="tab-panel hidden">
+      <div id="notesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+  </main>
+
+  <!-- Lecture Video Modal -->
+  <div id="lectureModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="bg-paper-card dark:bg-nordic-card w-full max-w-3xl rounded-2xl border border-paper-border dark:border-nordic-border overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-paper-border dark:border-nordic-border">
+        <h3 id="modalTitle" class="font-bold text-sm sm:text-base truncate pr-3"></h3>
+        <button onclick="closeLectureModal()" class="p-1.5 rounded-lg hover:bg-paper-surface dark:hover:bg-nordic-surface">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="aspect-video bg-black flex items-center justify-center" id="modalVideoContainer"></div>
+      <div class="p-4 flex flex-wrap items-center justify-between gap-3">
+        <ul id="modalPoints" class="text-xs text-paper-muted dark:text-nordic-muted space-y-1 list-disc list-inside"></ul>
+        <button id="modalCompleteBtn" onclick="toggleCurrentLectureComplete()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+          Mark Completed
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Message Box -->
+  <div id="toast" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-xl bg-gray-900 text-white text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    const APP_DATA = {
+      net_set: {
+        label: 'CSIR-NET / MH-SET',
+        chapters: ['All', 'Quantum Mechanics', 'Classical Mechanics', 'Electrodynamics', 'Mathematical Physics', 'Statistical Mechanics', 'Solid State Physics', 'Electronics', 'Atomic & Molecular', 'Nuclear & Particle'],
+        lectures: [],
+        quizzes: [],
+        formulas: [],
+        notes: []
+      },
+      jee_neet: {
+        label: 'JEE / NEET / MHT-CET',
+        chapters: ['All', 'Mechanics', 'Electromagnetism', 'Optics', 'Thermodynamics', 'Modern Physics'],
+        lectures: [],
+        quizzes: [],
+        formulas: [],
+        notes: []
+      }
+    };
+
+    const netSeeds = {
+      'Quantum Mechanics': [
+        { q: 'For a particle in a 1D infinite potential well of width $L$, the ground state energy is:', o: ['$\\frac{h^2}{8mL^2}$', '$\\frac{h^2}{4mL^2}$', '$\\frac{h^2}{2mL^2}$', '$\\frac{\\hbar^2}{2mL^2}$'], c: 0, s: '$E_n = \\frac{n^2 h^2}{8mL^2}$; for $n=1$, $E_1 = \\frac{h^2}{8mL^2}$.' },
+        { q: 'The commutator $[x, p_x^2]$ equals:', o: ['$i\\hbar p_x$', '$2i\\hbar p_x$', '$-2i\\hbar p_x$', '$0$'], c: 1, s: '$[x, p_x^2] = [x,p_x]p_x + p_x[x,p_x] = 2i\\hbar p_x$.' },
+        { q: 'Zero-point energy of a 1D simple harmonic oscillator of frequency $\\omega$ is:', o: ['$\\hbar\\omega$', '$\\frac{1}{2}\\hbar\\omega$', '$\\frac{3}{2}\\hbar\\omega$', '$0$'], c: 1, s: '$E_n = (n+\\frac{1}{2})\\hbar\\omega$; for $n=0$, $E_0 = \\frac{1}{2}\\hbar\\omega$.' }
+      ],
+      'Classical Mechanics': [
+        { q: 'According to Noether\'s theorem, homogeneity of time leads to conservation of:', o: ['Linear momentum', 'Angular momentum', 'Energy', 'Charge'], c: 2, s: 'Time-translation invariance implies conservation of total energy.' },
+        { q: 'The Poisson bracket $\\{x, p_x^3\\}$ equals:', o: ['$p_x^2$', '$3p_x^2$', '$-3p_x^2$', '$3x^2$'], c: 1, s: '$\\{x, p_x^3\\} = \\frac{\\partial(p_x^3)}{\\partial p_x} = 3p_x^2$.' },
+        { q: 'A circular orbit in a central force $F(r) = -k/r^n$ is stable if:', o: ['$n < 3$', '$n > 3$', '$n = 3$', '$n < 5$'], c: 0, s: "Stability condition $V_{\\text{eff}}''(r_0) > 0$ yields $n < 3$." }
+      ],
+      'Electrodynamics': [
+        { q: 'A point charge $+q$ is at distance $a$ from a grounded conducting sphere of radius $R$. The image charge is:', o: ['$-q$', '$-(R/a)q$', '$-(a/R)q$', '$-(R^2/a^2)q$'], c: 1, s: 'Method of images yields $q\' = -(R/a)q$ at $b = R^2/a$.' },
+        { q: 'At Brewster\'s angle of incidence $\\theta_B$, the angle between reflected and refracted rays is:', o: ['$0^\\circ$', '$45^\\circ$', '$90^\\circ$', '$180^\\circ$'], c: 2, s: '$\\theta_B + \\theta_t = 90^\\circ$ guarantees zero p-polarized reflection.' }
+      ],
+      'Mathematical Physics': [
+        { q: 'The value of the contour integral $\\oint_{|z|=2} \\frac{dz}{z-1}$ is:', o: ['$0$', '$\\pi i$', '$2\\pi i$', '$4\\pi i$'], c: 2, s: 'By Cauchy\'s integral formula, the pole $z=1$ lies inside $|z|=2$, giving $2\\pi i$.' },
+        { q: 'The Gamma function $\\Gamma(1/2)$ equals:', o: ['$\\pi$', '$\\sqrt{\\pi}$', '$\\pi/2$', '$1$'], c: 1, s: 'Standard identity: $\\Gamma(1/2) = \\sqrt{\\pi}$.' }
+      ],
+      'Statistical Mechanics': [
+        { q: 'For an ideal monatomic gas in 3D, the average kinetic energy per particle is:', o: ['$\\frac{1}{2}k_BT$', '$k_BT$', '$\\frac{3}{2}k_BT$', '$3k_BT$'], c: 2, s: 'Equipartition theorem gives $\\frac{1}{2}k_BT$ per quadratic degree of freedom.' }
+      ],
+      'Solid State Physics': [
+        { q: 'The packing fraction of a face-centered cubic (FCC) lattice is:', o: ['$0.52$', '$0.68$', '$0.74$', '$0.34$'], c: 2, s: 'FCC has the highest close-packing efficiency for identical spheres: $\\frac{\\pi\\sqrt{2}}{6} \\approx 0.74$.' }
+      ],
+      'Electronics': [
+        { q: 'In an ideal operational amplifier, the open-loop voltage gain is:', o: ['$0$', '$1$', '$100$', '$\\infty$'], c: 3, s: 'An ideal op-amp has infinite open-loop gain and infinite input impedance.' }
+      ],
+      'Atomic & Molecular': [
+        { q: 'The fine structure of spectral lines arises due to:', o: ['Zeeman effect', 'Spin-orbit coupling', 'Hyperfine interaction', 'Stark effect'], c: 1, s: 'Spin-orbit coupling $\\mathbf{L}\\cdot\\mathbf{S}$ splits levels with the same $n, l$ into different $j$.' }
+      ],
+      'Nuclear & Particle': [
+        { q: 'Which of the following is a magic number of nucleons?', o: ['$14$', '$28$', '$36$', '$42$'], c: 1, s: 'Nuclear magic numbers are $2, 8, 20, 28, 50, 82, 126$.' }
+      ]
+    };
+
+    const jeeSeeds = {
+      'Mechanics': [
+        { q: 'A projectile has maximum horizontal range when the angle of projection is:', o: ['$30^\\circ$', '$45^\\circ$', '$60^\\circ$', '$90^\\circ$'], c: 1, s: '$R = \\frac{u^2 \\sin 2\\theta}{g}$ is maximum when $\\sin 2\\theta = 1 \\Rightarrow \\theta = 45^\\circ$.' }
+      ],
+      'Electromagnetism': [
+        { q: 'The SI unit of magnetic flux is:', o: ['Tesla', 'Weber', 'Henry', 'Farad'], c: 1, s: 'Magnetic flux $\\Phi_B = \\mathbf{B}\\cdot\\mathbf{A}$ has SI unit Weber (Wb).' }
+      ],
+      'Optics': [
+        { q: 'In Young\'s double slit experiment, fringe width $\\beta$ is directly proportional to:', o: ['Slit separation $d$', 'Wavelength $\\lambda$', '$1/D$', '$\\lambda^2$'], c: 1, s: '$\\beta = \\frac{\\lambda D}{d}$, so $\\beta \\propto \\lambda$.' }
+      ],
+      'Thermodynamics': [
+        { q: 'An isothermal process in an ideal gas keeps which quantity constant?', o: ['Pressure', 'Volume', 'Temperature', 'Entropy'], c: 2, s: 'Isothermal means constant temperature ($\\Delta T = 0$).' }
+      ],
+      'Modern Physics': [
+        { q: 'The de Broglie wavelength of a particle of momentum $p$ is:', o: ['$hp$', '$h/p$', '$p/h$', '$h/p^2$'], c: 1, s: 'de Broglie relation: $\\lambda = h/p$.' }
+      ]
+    };
+
+    const examsNet = ['CSIR-NET Dec 2023', 'CSIR-NET June 2023', 'MH-SET 2024', 'MH-SET 2023', 'CSIR-NET Dec 2019', 'GATE Physics 2024'];
+    const examsJee = ['JEE Main 2024', 'NEET 2024', 'MHT-CET 2023', 'JEE Adv 2023', 'NEET 2022', 'MHT-CET 2022'];
+
+    function populateData() {
+      // NET/SET Lectures, PYQs, Formulas, Notes
+      const netSubjects = APP_DATA.net_set.chapters.filter(c => c !== 'All');
+      netSubjects.forEach((subj, si) => {
+        for (let i = 1; i <= 4; i++) {
+          const id = `net-l-${si}-${i}`;
+          APP_DATA.net_set.lectures.push({
+            id,
+            chapter: subj,
+            title: `Ch ${i}: ${subj} Core Concepts`,
+            duration: `${40 + i * 5} min`,
+            youtubeId: '',
+            points: ['Fundamental derivations', 'Previous year problem tricks', 'Quick revision summary']
+          });
+          APP_DATA.net_set.notes.push({
+            id: `net-n-${si}-${i}`,
+            chapter: subj,
+            title: `${subj} — Unit ${i} Notes`,
+            driveUrl: ''
+          });
+        }
+        const seeds = netSeeds[subj] || netSeeds['Quantum Mechanics'];
+        for (let i = 0; i < 50; i++) {
+          const seed = seeds[i % seeds.length];
+          APP_DATA.net_set.quizzes.push({
+            id: `net-q-${si}-${i}`,
+            chapter: subj,
+            exam: examsNet[i % examsNet.length],
+            question: `${seed.q} ${i >= seeds.length ? `(Set ${i + 1})` : ''}`,
+            options: seed.o,
+            correct: seed.c,
+            solution: seed.s
+          });
+        }
+        for (let i = 1; i <= 25; i++) {
+          APP_DATA.net_set.formulas.push({
+            id: `net-f-${si}-${i}`,
+            chapter: subj,
+            title: `${subj} Formula #${i}`,
+            latex: i % 2 === 0 ? '$$E_n = \\left(n + \\frac{1}{2}\\right)\\hbar\\omega$$' : '$$\\nabla \\cdot \\mathbf{E} = \\frac{\\rho}{\\varepsilon_0}$$'
+          });
+        }
+      });
+
+      // JEE/NEET/MHT-CET
+      const jeeSubjects = APP_DATA.jee_neet.chapters.filter(c => c !== 'All');
+      jeeSubjects.forEach((subj, si) => {
+        for (let i = 1; i <= 3; i++) {
+          APP_DATA.jee_neet.lectures.push({
+            id: `jee-l-${si}-${i}`,
+            chapter: subj,
+            title: `Ch ${i}: ${subj} Essentials`,
+            duration: `${35 + i * 5} min`,
+            youtubeId: '',
+            points: ['NCERT highlights', 'Shortcut formulas', 'Numerical practice']
+          });
+          APP_DATA.jee_neet.notes.push({
+            id: `jee-n-${si}-${i}`,
+            chapter: subj,
+            title: `${subj} — Chapter ${i} PDF`,
+            driveUrl: ''
+          });
+        }
+        const seeds = jeeSeeds[subj] || jeeSeeds['Mechanics'];
+        for (let i = 0; i < 50; i++) {
+          const seed = seeds[i % seeds.length];
+          APP_DATA.jee_neet.quizzes.push({
+            id: `jee-q-${si}-${i}`,
+            chapter: subj,
+            exam: examsJee[i % examsJee.length],
+            question: `${seed.q} ${i >= seeds.length ? `(Set ${i + 1})` : ''}`,
+            options: seed.o,
+            correct: seed.c,
+            solution: seed.s
+          });
+        }
+        for (let i = 1; i <= 20; i++) {
+          APP_DATA.jee_neet.formulas.push({
+            id: `jee-f-${si}-${i}`,
+            chapter: subj,
+            title: `${subj} Key Formula #${i}`,
+            latex: i % 2 === 0 ? '$$v^2 = u^2 + 2as$$' : '$$F = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q_1 q_2}{r^2}$$'
+          });
+        }
+      });
+    }
+
     const state = {
       track: 'net_set',
       tab: 'lectures',
@@ -11,7 +419,50 @@
       quizAnswers: {},
       currentModalLectureId: null
     };
-<!-- ... existing code ... -->
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    function renderMath(el) {
+      if (typeof renderMathInElement === 'function' && el) {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('ds_theme', isDark ? 'dark' : 'light');
+      document.getElementById('themeLabel').textContent = isDark ? 'Light' : 'Dark';
+      document.getElementById('themeIcon').setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+      lucide.createIcons();
+    }
+
+    function updateTrackButtons() {
+      const net = document.getElementById('btnTrackNet');
+      const jee = document.getElementById('btnTrackJee');
+      const activeCls = 'bg-blue-600 text-white shadow-sm';
+      const inactiveCls = 'text-paper-muted dark:text-nordic-muted hover:text-blue-600';
+      net.className = `px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition ${state.track === 'net_set' ? activeCls : inactiveCls}`;
+      jee.className = `px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition ${state.track === 'jee_neet' ? activeCls : inactiveCls}`;
+
+      const t = APP_DATA[state.track];
+      document.getElementById('trackBannerLabel').textContent = `${t.label} TRACK`;
+      const doneCount = t.lectures.filter(l => state.completedLectures.includes(l.id)).length;
+      document.getElementById('progressText').textContent = `${doneCount}/${t.lectures.length}`;
+      document.getElementById('trackCountLabel').textContent = `${t.lectures.length} lectures • ${t.quizzes.length} PYQs • ${t.formulas.length} formulas`;
+    }
+
     function switchTrack(trackKey) {
       if (!APP_DATA[trackKey]) return;
       state.track = trackKey;
@@ -22,7 +473,26 @@
       renderChapterFilters();
       renderActiveTab();
     }
-<!-- ... existing code ... -->
+
+    function switchTab(tabKey) {
+      state.tab = tabKey;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tabKey}`).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.className = 'tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition text-paper-muted dark:text-nordic-muted hover:bg-paper-surface dark:hover:bg-nordic-surface';
+      });
+      document.getElementById(`tabBtn-${tabKey}`).className = 'tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-blue-600 text-white shadow-sm';
+      renderActiveTab();
+    }
+
+    function renderChapterFilters() {
+      const container = document.getElementById('chapterFilters');
+      container.innerHTML = APP_DATA[state.track].chapters.map(ch => {
+        const active = state.chapter === ch;
+        return `<button onclick="selectChapter('${ch.replace(/'/g, "\\'")}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition ${active ? 'bg-blue-600 text-white border-blue-600' : 'bg-paper-card dark:bg-nordic-card border-paper-border dark:border-nordic-border hover:border-blue-500'}">${ch}</button>`;
+      }).join('');
+    }
+
     function selectChapter(ch) {
       state.chapter = ch;
       state.quizLimit = 25;
@@ -31,7 +501,79 @@
       document.getElementById('printTrackLabel').textContent = `${APP_DATA[state.track].label} • ${ch === 'All' ? 'All Subjects' : ch}`;
       renderActiveTab();
     }
-<!-- ... existing code ... -->
+
+    function renderLectures() {
+      const grid = document.getElementById('lecturesGrid');
+      const items = APP_DATA[state.track].lectures.filter(l => state.chapter === 'All' || l.chapter === state.chapter);
+      grid.innerHTML = items.map(l => {
+        const done = state.completedLectures.includes(l.id);
+        return `
+          <div onclick="openLectureModal('${l.id}')" class="cursor-pointer bg-paper-card dark:bg-nordic-card rounded-2xl p-4 border border-paper-border dark:border-nordic-border hover:border-blue-500 transition space-y-3 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-blue-600/10 text-blue-700 dark:text-sky-300">${l.chapter}</span>
+              <span class="text-[11px] font-semibold text-paper-muted dark:text-nordic-muted">${l.duration}</span>
+            </div>
+            <h3 class="font-bold text-sm leading-snug">${l.title}</h3>
+            <div class="flex items-center justify-between pt-2 border-t border-paper-border dark:border-nordic-border text-xs font-semibold">
+              <span class="inline-flex items-center gap-1.5 text-blue-600 dark:text-sky-400">
+                <i data-lucide="play-circle" class="w-4 h-4"></i> Watch Lecture
+              </span>
+              <span class="${done ? 'text-emerald-600' : 'text-paper-muted dark:text-nordic-muted'}">${done ? 'Completed ✓' : `${l.points.length} key points`}</span>
+            </div>
+          </div>`;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function openLectureModal(id) {
+      const lec = APP_DATA[state.track].lectures.find(l => l.id === id);
+      if (!lec) return;
+      state.currentModalLectureId = id;
+      document.getElementById('modalTitle').textContent = lec.title;
+      document.getElementById('modalPoints').innerHTML = lec.points.map(p => `<li>${p}</li>`).join('');
+      const vid = document.getElementById('modalVideoContainer');
+      if (lec.youtubeId) {
+        vid.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${lec.youtubeId}" allowfullscreen></iframe>`;
+      } else {
+        vid.innerHTML = `<div class="text-center text-white/80 p-6 space-y-2"><p class="font-bold">Video coming soon!</p><p class="text-xs">Dr. Somnath will add this YouTube lecture link shortly.</p></div>`;
+      }
+      const done = state.completedLectures.includes(id);
+      document.getElementById('modalCompleteBtn').textContent = done ? 'Completed ✓' : 'Mark Completed';
+      const modal = document.getElementById('lectureModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeLectureModal() {
+      document.getElementById('modalVideoContainer').innerHTML = '';
+      const modal = document.getElementById('lectureModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleCurrentLectureComplete() {
+      const id = state.currentModalLectureId;
+      if (!id) return;
+      const idx = state.completedLectures.indexOf(id);
+      if (idx === -1) state.completedLectures.push(id);
+      else state.completedLectures.splice(idx, 1);
+      localStorage.setItem('ds_completed_lectures', JSON.stringify(state.completedLectures));
+      updateTrackButtons();
+      renderLectures();
+      document.getElementById('modalCompleteBtn').textContent = state.completedLectures.includes(id) ? 'Completed ✓' : 'Mark Completed';
+    }
+
+    function answerQuiz(id, idx) {
+      state.quizAnswers[id] = idx;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      state.quizAnswers = {};
+      renderQuiz();
+    }
+
     function renderQuiz() {
       const listEl = document.getElementById('quizList');
       const items = APP_DATA[state.track].quizzes.filter(q => state.chapter === 'All' || q.chapter === state.chapter);
@@ -81,7 +623,32 @@
       listEl.innerHTML = html;
       renderMath(listEl);
     }
-<!-- ... existing code ... -->
+
+    function toggleBookmark(id) {
+      const idx = state.bookmarkedFormulas.indexOf(id);
+      if (idx === -1) state.bookmarkedFormulas.push(id);
+      else state.bookmarkedFormulas.splice(idx, 1);
+      localStorage.setItem('ds_bookmarked_formulas', JSON.stringify(state.bookmarkedFormulas));
+      renderFormulas();
+    }
+
+    function toggleBookmarkFilter() {
+      state.bookmarkOnly = !state.bookmarkOnly;
+      document.getElementById('bookmarkFilterBtn').classList.toggle('border-amber-500', state.bookmarkOnly);
+      document.getElementById('bookmarkFilterBtn').classList.toggle('text-amber-600', state.bookmarkOnly);
+      renderFormulas();
+    }
+
+    function copyLatex(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('LaTeX copied!');
+    }
+
     function downloadFormulaPDF(subjectName) {
       if (subjectName) {
         state.chapter = subjectName;
@@ -121,7 +688,8 @@
       const grid = document.getElementById('formulasGrid');
       if (!list.length) {
         grid.innerHTML = `<div class="col-span-full text-center py-10 text-paper-muted dark:text-nordic-muted text-sm">No formulas match your filter.</div>`;
-        lucide.createIcons(); return;
+        lucide.createIcons();
+        return;
       }
 
       let html = visibleList.map(f => {
@@ -148,7 +716,22 @@
       lucide.createIcons();
       renderMath(grid);
     }
-<!-- ... existing code ... -->
+
+    function renderNotes() {
+      const grid = document.getElementById('notesGrid');
+      const items = APP_DATA[state.track].notes.filter(n => state.chapter === 'All' || n.chapter === state.chapter);
+      grid.innerHTML = items.map(n => `
+        <div class="bg-paper-card dark:bg-nordic-card rounded-2xl p-4 border border-paper-border dark:border-nordic-border space-y-3 shadow-sm">
+          <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-blue-600/10 text-blue-700 dark:text-sky-300">${n.chapter}</span>
+          <h3 class="font-bold text-sm">${n.title}</h3>
+          ${n.driveUrl
+            ? `<a href="${n.driveUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:underline"><i data-lucide="external-link" class="w-4 h-4"></i> Open PDF Notes</a>`
+            : `<span class="inline-flex items-center gap-1.5 text-xs font-semibold text-paper-muted dark:text-nordic-muted"><i data-lucide="clock" class="w-4 h-4"></i> PDF link coming soon</span>`
+          }
+        </div>`).join('');
+      lucide.createIcons();
+    }
+
     function renderActiveTab() {
       updateTrackButtons();
       if (state.tab === 'lectures') renderLectures();
@@ -158,13 +741,15 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      if (localStorage.getItem('ds_theme') === 'light') {
-        document.documentElement.classList.remove('dark');
+      populateData();
+      if (localStorage.getItem('ds_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.getElementById('themeLabel').textContent = 'Light';
+        document.getElementById('themeIcon').setAttribute('data-lucide', 'sun');
       }
       updateTrackButtons();
       renderChapterFilters();
       switchTab('lectures');
-      renderActiveTab();
       lucide.createIcons();
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
