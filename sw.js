@@ -1,4 +1,4 @@
-const CACHE_NAME = 'physics-somnath-v1';
+const CACHE_NAME = 'physics-somnath-v2';
 const ASSETS = [
   './',
   './index.html',
