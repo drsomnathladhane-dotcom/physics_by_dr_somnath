@@ -74,7 +74,7 @@
     @media print {
       .no-print { display: none !important; }
       .print-only { display: block !important; }
-      body { background: #fff !important; color: #000 !important; }
+      body { background: #fff !important; color: #000 !important; padding-bottom: 0 !important; }
       .formula-card { break-inside: avoid; border: 1px solid #d1d5db !important; box-shadow: none !important; }
       .watermark {
         position: fixed;
@@ -90,7 +90,7 @@
     }
   </style>
 </head>
-<body class="bg-paper-bg text-paper-text dark:bg-nordic-bg dark:text-nordic-text min-h-screen transition-colors duration-200">
+<body class="bg-paper-bg text-paper-text dark:bg-nordic-bg dark:text-nordic-text min-h-screen pb-20 md:pb-6 transition-colors duration-200">
   <!-- Print Watermark -->
   <div class="print-only watermark">Physics by Dr. Somnath</div>
 
@@ -100,11 +100,11 @@
       <!-- Top Row: Brand + Controls -->
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
-          <div class="w-11 h-11 rounded-2xl overflow-hidden bg-blue-600 flex items-center justify-center flex-shrink-0 shadow-sm">
+          <div class="w-11 h-11 min-w-[2.75rem] rounded-2xl overflow-hidden bg-blue-600 flex items-center justify-center flex-shrink-0 shadow-sm">
             <img
               src="https://drsomnathladhane-dotcom.github.io/physics_by_dr_somnath/icon-192.png"
               alt="Physics by Dr. Somnath"
-              class="w-full h-full object-cover"
+              class="w-full h-full object-cover block"
               onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-white font-extrabold text-xl\'>S</span>';"
             />
           </div>
@@ -135,8 +135,8 @@
         </div>
       </div>
 
-      <!-- Navigation Tabs -->
-      <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+      <!-- Desktop Navigation Tabs (hidden on mobile) -->
+      <nav class="hidden md:flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
         <button id="tabBtn-lectures" onclick="switchTab('lectures')" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
           <i data-lucide="play-circle" class="w-4 h-4"></i> Lectures
         </button>
@@ -163,9 +163,9 @@
 
     <!-- Track Banner + Chapter Filter Chips -->
     <section class="no-print space-y-2.5">
-      <div class="flex items-center justify-between">
+      <div class="flex items-center justify-between gap-2">
         <span id="trackBannerLabel" class="text-xs font-extrabold tracking-wider uppercase text-blue-600 dark:text-sky-400">CSIR-NET / MH-SET TRACK</span>
-        <span id="trackCountLabel" class="text-xs font-semibold text-paper-muted dark:text-nordic-muted"></span>
+        <span id="trackCountLabel" class="text-[11px] sm:text-xs font-semibold text-paper-muted dark:text-nordic-muted text-right"></span>
       </div>
       <div id="chapterFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
     </section>
@@ -221,6 +221,26 @@
     </section>
   </main>
 
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="no-print md:hidden fixed bottom-0 left-0 right-0 z-40 bg-paper-card/95 dark:bg-nordic-card/95 backdrop-blur border-t border-paper-border dark:border-nordic-border grid grid-cols-4 px-1 py-1.5">
+    <button id="mobTabBtn-lectures" onclick="switchTab('lectures')" class="mob-tab-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[10px] font-bold transition">
+      <i data-lucide="play-circle" class="w-5 h-5"></i>
+      <span>Lectures</span>
+    </button>
+    <button id="mobTabBtn-quiz" onclick="switchTab('quiz')" class="mob-tab-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[10px] font-bold transition">
+      <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+      <span>PYQ Quiz</span>
+    </button>
+    <button id="mobTabBtn-formulas" onclick="switchTab('formulas')" class="mob-tab-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[10px] font-bold transition">
+      <i data-lucide="sigma" class="w-5 h-5"></i>
+      <span>Formulas</span>
+    </button>
+    <button id="mobTabBtn-notes" onclick="switchTab('notes')" class="mob-tab-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[10px] font-bold transition">
+      <i data-lucide="file-text" class="w-5 h-5"></i>
+      <span>PDF Notes</span>
+    </button>
+  </nav>
+
   <!-- Lecture Video Modal -->
   <div id="lectureModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
     <div class="bg-paper-card dark:bg-nordic-card w-full max-w-3xl rounded-2xl border border-paper-border dark:border-nordic-border overflow-hidden shadow-2xl">
@@ -241,7 +261,7 @@
   </div>
 
   <!-- Toast Message Box -->
-  <div id="toast" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-xl bg-gray-900 text-white text-xs font-semibold shadow-lg"></div>
+  <div id="toast" class="no-print fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-xl bg-gray-900 text-white text-xs font-semibold shadow-lg"></div>
 
   <script>
     const APP_DATA = {
@@ -321,13 +341,11 @@
     const examsJee = ['JEE Main 2024', 'NEET 2024', 'MHT-CET 2023', 'JEE Adv 2023', 'NEET 2022', 'MHT-CET 2022'];
 
     function populateData() {
-      // NET/SET Lectures, PYQs, Formulas, Notes
       const netSubjects = APP_DATA.net_set.chapters.filter(c => c !== 'All');
       netSubjects.forEach((subj, si) => {
         for (let i = 1; i <= 4; i++) {
-          const id = `net-l-${si}-${i}`;
           APP_DATA.net_set.lectures.push({
-            id,
+            id: `net-l-${si}-${i}`,
             chapter: subj,
             title: `Ch ${i}: ${subj} Core Concepts`,
             duration: `${40 + i * 5} min`,
@@ -364,7 +382,6 @@
         }
       });
 
-      // JEE/NEET/MHT-CET
       const jeeSubjects = APP_DATA.jee_neet.chapters.filter(c => c !== 'All');
       jeeSubjects.forEach((subj, si) => {
         for (let i = 1; i <= 3; i++) {
@@ -478,11 +495,27 @@
       state.tab = tabKey;
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById(`tab-${tabKey}`).classList.remove('hidden');
+
+      // Desktop tabs
       document.querySelectorAll('.tab-btn').forEach(b => {
         b.className = 'tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition text-paper-muted dark:text-nordic-muted hover:bg-paper-surface dark:hover:bg-nordic-surface';
       });
-      document.getElementById(`tabBtn-${tabKey}`).className = 'tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-blue-600 text-white shadow-sm';
+      const activeDesk = document.getElementById(`tabBtn-${tabKey}`);
+      if (activeDesk) {
+        activeDesk.className = 'tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-blue-600 text-white shadow-sm';
+      }
+
+      // Mobile bottom tabs
+      document.querySelectorAll('.mob-tab-btn').forEach(b => {
+        b.className = 'mob-tab-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[10px] font-bold transition text-paper-muted dark:text-nordic-muted';
+      });
+      const activeMob = document.getElementById(`mobTabBtn-${tabKey}`);
+      if (activeMob) {
+        activeMob.className = 'mob-tab-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[10px] font-bold transition text-blue-600 dark:text-sky-400 bg-blue-600/10';
+      }
+
       renderActiveTab();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function renderChapterFilters() {
