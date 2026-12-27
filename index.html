@@ -287,53 +287,141 @@
       'Quantum Mechanics': [
         { q: 'For a particle in a 1D infinite potential well of width $L$, the ground state energy is:', o: ['$\\frac{h^2}{8mL^2}$', '$\\frac{h^2}{4mL^2}$', '$\\frac{h^2}{2mL^2}$', '$\\frac{\\hbar^2}{2mL^2}$'], c: 0, s: '$E_n = \\frac{n^2 h^2}{8mL^2}$; for $n=1$, $E_1 = \\frac{h^2}{8mL^2}$.' },
         { q: 'The commutator $[x, p_x^2]$ equals:', o: ['$i\\hbar p_x$', '$2i\\hbar p_x$', '$-2i\\hbar p_x$', '$0$'], c: 1, s: '$[x, p_x^2] = [x,p_x]p_x + p_x[x,p_x] = 2i\\hbar p_x$.' },
-        { q: 'Zero-point energy of a 1D simple harmonic oscillator of frequency $\\omega$ is:', o: ['$\\hbar\\omega$', '$\\frac{1}{2}\\hbar\\omega$', '$\\frac{3}{2}\\hbar\\omega$', '$0$'], c: 1, s: '$E_n = (n+\\frac{1}{2})\\hbar\\omega$; for $n=0$, $E_0 = \\frac{1}{2}\\hbar\\omega$.' }
+        { q: 'Zero-point energy of a 1D simple harmonic oscillator of frequency $\\omega$ is:', o: ['$\\hbar\\omega$', '$\\frac{1}{2}\\hbar\\omega$', '$\\frac{3}{2}\\hbar\\omega$', '$0$'], c: 1, s: '$E_n = (n+\\frac{1}{2})\\hbar\\omega$; for $n=0$, $E_0 = \\frac{1}{2}\\hbar\\omega$.' },
+        { q: 'The commutator $[x, p_x^3]$ equals:', o: ['$i\\hbar p_x^2$', '$2i\\hbar p_x^2$', '$3i\\hbar p_x^2$', '$-3i\\hbar p_x^2$'], c: 2, s: 'Using $[x, f(p_x)] = i\\hbar f\'(p_x)$, we get $3i\\hbar p_x^2$.' },
+        { q: 'The degeneracy of the $n=2$ energy level of a 3D isotropic harmonic oscillator is:', o: ['$3$', '$4$', '$6$', '$9$'], c: 2, s: 'Degeneracy $g_n = \\frac{(n+1)(n+2)}{2}$; for $n=2$, $g_2 = \\frac{3\\times 4}{2} = 6$.' },
+        { q: 'The degeneracy of the first excited state ($n_x+n_y+n_z=4$) of a particle in a 3D cubic box is:', o: ['$1$', '$2$', '$3$', '$6$'], c: 2, s: 'Possible $(n_x, n_y, n_z)$ triplets are $(2,1,1), (1,2,1), (1,1,2)$, giving degeneracy $3$.' },
+        { q: 'Which of the following is the eigenvalue of $\\hat{L}_z$?', o: ['$l(l+1)\\hbar^2$', '$m\\hbar$', '$\\sqrt{l(l+1)}\\hbar$', '$s(s+1)\\hbar^2$'], c: 1, s: '$\\hat{L}_z |l,m\\rangle = m\\hbar |l,m\\rangle$ with $m = -l, \\dots, +l$.' },
+        { q: 'For Pauli spin matrices, the anticommutator $\\{\\sigma_x, \\sigma_y\\}$ equals:', o: ['$2i\\sigma_z$', '$2I$', '$0$', '$-2i\\sigma_z$'], c: 2, s: '$\\{\\sigma_i, \\sigma_j\\} = 2\\delta_{ij}I$, so for $i \\neq j$ it is $0$.' },
+        { q: 'The commutator $[\\sigma_x, \\sigma_y]$ equals:', o: ['$2i\\sigma_z$', '$-2i\\sigma_z$', '$i\\sigma_z$', '$0$'], c: 0, s: '$[\\sigma_i, \\sigma_j] = 2i\\epsilon_{ijk}\\sigma_k$.' },
+        { q: 'For a 1D harmonic oscillator, $\\langle x^2 \\rangle$ in the ground state is:', o: ['$\\frac{\\hbar}{m\\omega}$', '$\\frac{\\hbar}{2m\\omega}$', '$\\frac{2\\hbar}{m\\omega}$', '$0$'], c: 1, s: 'By virial theorem, $\\frac{1}{2}m\\omega^2\\langle x^2\\rangle = \\frac{1}{4}\\hbar\\omega \\Rightarrow \\langle x^2\\rangle = \\frac{\\hbar}{2m\\omega}$.' },
+        { q: 'In the ground state of the hydrogen atom, the most probable radius of the electron is:', o: ['$a_0/2$', '$a_0$', '$3a_0/2$', '$2a_0$'], c: 1, s: 'The radial probability density $r^2|R_{10}(r)|^2 \\propto r^2 e^{-2r/a_0}$ peaks at $r = a_0$.' },
+        { q: 'In the ground state of the hydrogen atom, the expectation value $\\langle r \\rangle$ is:', o: ['$a_0$', '$1.5\\,a_0$', '$2\\,a_0$', '$0.5\\,a_0$'], c: 1, s: 'For the $1s$ state, $\\langle r \\rangle = \\frac{3}{2}a_0$.' },
+        { q: 'The first-order energy shift for a perturbation $H\' = \\lambda x^3$ in a 1D harmonic oscillator is:', o: ['$\\lambda\\hbar\\omega$', '$\\frac{1}{2}\\lambda\\hbar\\omega$', '$0$', '$-\\lambda\\hbar\\omega$'], c: 2, s: 'Since $x^3$ is an odd operator and SHO eigenstates have definite parity, $\\langle n|x^3|n\\rangle = 0$.' },
+        { q: 'If the width of a 1D infinite potential well is doubled, the ground state energy becomes:', o: ['Doubled', 'Halved', 'One-fourth', 'Unchanged'], c: 2, s: '$E_1 \\propto 1/L^2$, so doubling $L$ divides $E_1$ by $4$.' },
+        { q: 'The minimum value of the product $\\Delta x \\Delta p_x$ for a Gaussian wave packet is:', o: ['$h$', '$\\hbar$', '$\\hbar/2$', '$0$'], c: 2, s: 'Gaussian wave packets are minimum-uncertainty states: $\\Delta x\\Delta p_x = \\hbar/2$.' },
+        { q: 'The eigenvalue of $\\hat{a}^\\dagger\\hat{a}$ acting on the SHO state $|n\\rangle$ is:', o: ['$n+1$', '$n-1$', '$n$', '$n+1/2$'], c: 2, s: '$\\hat{N} = \\hat{a}^\\dagger\\hat{a}$ is the number operator with eigenvalue $n$.' },
+        { q: 'According to the WKB approximation, the quantization condition between two turning points is:', o: ['$\\int p\\,dx = n\\pi\\hbar$', '$\\int p\\,dx = (n+\\frac{1}{2})\\pi\\hbar$', '$\\int p\\,dx = 2n\\pi\\hbar$', '$\\int p\\,dx = \\frac{n}{2}\\pi\\hbar$'], c: 1, s: 'For two smooth turning points, $\\int_{x_1}^{x_2} p(x)\\,dx = (n+\\frac{1}{2})\\pi\\hbar$.' },
+        { q: 'The operator $\\hat{A} = -i\\hbar\\frac{d}{dx}$ is:', o: ['Anti-Hermitian', 'Hermitian', 'Unitary', 'Nilpotent'], c: 1, s: 'Momentum operator $\\hat{p}_x = -i\\hbar\\frac{d}{dx}$ is Hermitian with real eigenvalues.' },
+        { q: 'If two Hermitian operators $A$ and $B$ commute, then they share a common set of:', o: ['Eigenvalues', 'Eigenstates', 'Traces', 'Determinants'], c: 1, s: 'Commuting Hermitian operators are simultaneously diagonalizable and share eigenstates.' },
+        { q: 'For a free particle in 1D, the ratio of group velocity $v_g$ to phase velocity $v_p$ is:', o: ['$1/2$', '$1$', '$2$', '$4$'], c: 2, s: '$E = \\hbar^2k^2/2m \\Rightarrow v_g = \\hbar k/m$ and $v_p = \\hbar k/2m$, so $v_g/v_p = 2$.' },
+        { q: 'The parity of the $n$-th stationary state ($n=0,1,2,\\dots$) of a 1D harmonic oscillator is:', o: ['$+1$ for all $n$', '$-1$ for all $n$', '$(-1)^n$', '$(-1)^{n+1}$'], c: 2, s: 'Hermite polynomials satisfy $H_n(-x) = (-1)^n H_n(x)$.' },
+        { q: 'The number of nodes inside the well for the $n$-th state ($n=1,2,3,\\dots$) of a 1D infinite box is:', o: ['$n$', '$n-1$', '$n+1$', '$2n$'], c: 1, s: 'The wavefunction $\\sin(n\\pi x/L)$ has $n-1$ interior zeros.' },
+        { q: 'In the optical theorem, the total scattering cross-section is proportional to:', o: ['$\\operatorname{Re} f(0)$', '$\\operatorname{Im} f(0)$', '$|f(0)|^2$', '$\\operatorname{Im} f(\\pi)$'], c: 1, s: 'Optical theorem: $\\sigma_{\\text{tot}} = \\frac{4\\pi}{k}\\operatorname{Im} f(0)$.' },
+        { q: 'In the first Born approximation, the scattering amplitude is proportional to the Fourier transform of:', o: ['Wavefunction', 'Kinetic energy', 'Potential $V(\\mathbf{r})$', 'Momentum'], c: 2, s: '$f(\\mathbf{q}) = -\\frac{m}{2\\pi\\hbar^2}\\int e^{-i\\mathbf{q}\\cdot\\mathbf{r}} V(\\mathbf{r})\\,d^3r$.' },
+        { q: 'The ground state energy of a 1D particle of mass $m$ in a delta-function well $V(x) = -\\alpha\\delta(x)$ is:', o: ['$-\\frac{m\\alpha^2}{2\\hbar^2}$', '$-\\frac{m\\alpha^2}{\\hbar^2}$', '$-\\frac{2m\\alpha^2}{\\hbar^2}$', '$-\\frac{m\\alpha}{\\hbar^2}$'], c: 0, s: 'A single bound state exists at $E = -\\frac{m\\alpha^2}{2\\hbar^2}$.' },
+        { q: 'The trace of the density matrix $\\rho$ for any quantum state is always:', o: ['$0$', '$1/2$', '$1$', '$\\infty$'], c: 2, s: 'Normalization of probabilities requires $\\operatorname{Tr}(\\rho) = 1$.' },
+        { q: 'For a pure quantum state, $\\operatorname{Tr}(\\rho^2)$ equals:', o: ['$0$', '$1/2$', '$1$', '$2$'], c: 2, s: 'For a pure state $\\rho = |\\psi\\rangle\\langle\\psi|$, $\\rho^2 = \\rho$ so $\\operatorname{Tr}(\\rho^2) = 1$.' },
+        { q: 'The expectation value of $L_x^2 + L_y^2$ in the state $|l, m\\rangle$ is:', o: ['$[l(l+1) - m^2]\\hbar^2$', '$[l(l+1) + m^2]\\hbar^2$', '$m^2\\hbar^2$', '$l^2\\hbar^2$'], c: 0, s: '$L_x^2 + L_y^2 = L^2 - L_z^2$, giving $[l(l+1) - m^2]\\hbar^2$.' },
+        { q: 'For a spin-1/2 particle, the eigenvalues of $S_x$ are:', o: ['$\\pm \\hbar$', '$\\pm \\hbar/2$', '$0, \\hbar$', '$\\pm 2\\hbar$'], c: 1, s: 'Spin-1/2 projection along any axis has eigenvalues $\\pm\\hbar/2$.' },
+        { q: 'The commutator $[\\hat{L}_x, \\hat{L}_y]$ equals:', o: ['$i\\hbar \\hat{L}_z$', '$-i\\hbar \\hat{L}_z$', '$\\hbar \\hat{L}_z$', '$0$'], c: 0, s: 'Cyclic angular momentum commutation relation: $[L_x, L_y] = i\\hbar L_z$.' }
       ],
       'Classical Mechanics': [
         { q: 'According to Noether\'s theorem, homogeneity of time leads to conservation of:', o: ['Linear momentum', 'Angular momentum', 'Energy', 'Charge'], c: 2, s: 'Time-translation invariance implies conservation of total energy.' },
         { q: 'The Poisson bracket $\\{x, p_x^3\\}$ equals:', o: ['$p_x^2$', '$3p_x^2$', '$-3p_x^2$', '$3x^2$'], c: 1, s: '$\\{x, p_x^3\\} = \\frac{\\partial(p_x^3)}{\\partial p_x} = 3p_x^2$.' },
-        { q: 'A circular orbit in a central force $F(r) = -k/r^n$ is stable if:', o: ['$n < 3$', '$n > 3$', '$n = 3$', '$n < 5$'], c: 0, s: "Stability condition $V_{\\text{eff}}''(r_0) > 0$ yields $n < 3$." }
+        { q: 'A circular orbit in a central force $F(r) = -k/r^n$ is stable if:', o: ['$n < 3$', '$n > 3$', '$n = 3$', '$n < 5$'], c: 0, s: "Stability condition $V_{\\text{eff}}''(r_0) > 0$ yields $n < 3$." },
+        { q: 'If a generalized coordinate $q_k$ is cyclic (ignorable) in the Lagrangian, which quantity is conserved?', o: ['Kinetic energy', 'Velocity $\\dot{q}_k$', 'Conjugate momentum $p_k$', 'Potential energy'], c: 2, s: 'If $\\partial L/\\partial q_k = 0$, Euler-Lagrange gives $\\dot{p}_k = 0$.' },
+        { q: 'Homogeneity of space implies conservation of:', o: ['Energy', 'Linear momentum', 'Angular momentum', 'Action'], c: 1, s: 'By Noether\'s theorem, translational invariance conserves linear momentum.' },
+        { q: 'Isotropy of space implies conservation of:', o: ['Energy', 'Linear momentum', 'Angular momentum', 'Mass'], c: 2, s: 'Rotational invariance leads to conservation of angular momentum.' },
+        { q: 'The Lagrangian of a free particle of mass $m$ in spherical coordinates $(r,\\theta,\\phi)$ is:', o: ['$\\frac{1}{2}m(\\dot{r}^2+r^2\\dot{\\theta}^2+r^2\\sin^2\\theta\\dot{\\phi}^2)$', '$\\frac{1}{2}m(\\dot{r}^2+\\dot{\\theta}^2+\\dot{\\phi}^2)$', '$\\frac{1}{2}m(\\dot{r}^2+r^2\\dot{\\theta}^2)$', '$mr^2\\dot{\\phi}^2$'], c: 0, s: 'Kinetic energy in spherical coordinates gives the standard free-particle Lagrangian.' },
+        { q: 'The Poisson bracket $\\{q_i, p_j\\}$ equals:', o: ['$0$', '$i\\hbar\\delta_{ij}$', '$\\delta_{ij}$', '$-\\delta_{ij}$'], c: 2, s: 'Fundamental canonical Poisson bracket is $\\{q_i, p_j\\} = \\delta_{ij}$.' },
+        { q: 'For a canonical transformation, the determinant of the Jacobian matrix is:', o: ['$0$', '$1$', '$-1$', '$2$'], c: 1, s: 'Canonical transformations preserve phase-space volume, so $\\det J = 1$.' },
+        { q: 'According to the Virial theorem, for a particle in a harmonic potential $V(r) = \\frac{1}{2}kr^2$, we have:', o: ['$\\langle T \\rangle = \\langle V \\rangle$', '$\\langle T \\rangle = 2\\langle V \\rangle$', '$\\langle T \\rangle = \\frac{1}{2}\\langle V \\rangle$', '$\\langle T \\rangle = -\\langle V \\rangle$'], c: 0, s: '$\\langle T \\rangle = \\frac{n}{2}\\langle V \\rangle$; for $n=2$, $\\langle T \\rangle = \\langle V \\rangle$.' },
+        { q: 'For an inverse-square force ($V \\propto r^{-1}$), the Virial theorem gives:', o: ['$\\langle T \\rangle = -\\frac{1}{2}\\langle V \\rangle$', '$\\langle T \\rangle = -\\langle V \\rangle$', '$\\langle T \\rangle = \\frac{1}{2}\\langle V \\rangle$', '$\\langle T \\rangle = 2\\langle V \\rangle$'], c: 0, s: 'For $n=-1$, $\\langle T \\rangle = -\\frac{1}{2}\\langle V \\rangle$.' },
+        { q: 'The number of degrees of freedom of a rigid body moving freely in 3D space is:', o: ['$3$', '$4$', '$5$', '$6$'], c: 3, s: '3 translational + 3 rotational degrees of freedom = 6.' },
+        { q: 'The relation between phase-space volume and time evolution is stated by:', o: ['Gauss\'s theorem', 'Liouville\'s theorem', 'Noether\'s theorem', 'Bertrand\'s theorem'], c: 1, s: 'Liouville\'s theorem states that phase-space density is conserved along trajectories.' },
+        { q: 'According to Bertrand\'s theorem, the only central potentials for which all bounded orbits are closed are:', o: ['$r^{-1}$ and $r^2$', '$r^{-2}$ and $r^2$', '$r^{-1}$ and $r$', '$r^{-3}$ and $r^2$'], c: 0, s: 'Kepler ($-k/r$) and isotropic harmonic oscillator ($\\frac{1}{2}kr^2$).' },
+        { q: 'For a particle moving in a circle under gravity, the escape velocity from Earth\'s surface is $v_e = \\sqrt{2}v_o$. Here $v_o$ is:', o: ['Terminal velocity', 'Orbital velocity', 'Drift velocity', 'Group velocity'], c: 1, s: '$v_e = \\sqrt{2gR}$ and $v_o = \\sqrt{gR}$.' }
       ],
       'Electrodynamics': [
         { q: 'A point charge $+q$ is at distance $a$ from a grounded conducting sphere of radius $R$. The image charge is:', o: ['$-q$', '$-(R/a)q$', '$-(a/R)q$', '$-(R^2/a^2)q$'], c: 1, s: 'Method of images yields $q\' = -(R/a)q$ at $b = R^2/a$.' },
-        { q: 'At Brewster\'s angle of incidence $\\theta_B$, the angle between reflected and refracted rays is:', o: ['$0^\\circ$', '$45^\\circ$', '$90^\\circ$', '$180^\\circ$'], c: 2, s: '$\\theta_B + \\theta_t = 90^\\circ$ guarantees zero p-polarized reflection.' }
+        { q: 'At Brewster\'s angle of incidence $\\theta_B$, the angle between reflected and refracted rays is:', o: ['$0^\\circ$', '$45^\\circ$', '$90^\\circ$', '$180^\\circ$'], c: 2, s: '$\\theta_B + \\theta_t = 90^\\circ$ guarantees zero p-polarized reflection.' },
+        { q: 'The divergence of the magnetic field $\\nabla\\cdot\\mathbf{B}$ is always:', o: ['$\\mu_0\\rho_m$', '$0$', '$\\mu_0 J$', '$1/\\varepsilon_0$'], c: 1, s: 'No magnetic monopoles exist, so $\\nabla\\cdot\\mathbf{B} = 0$.' },
+        { q: 'The skin depth $\\delta$ in a good conductor is proportional to:', o: ['$\\omega$', '$\\sqrt{\\omega}$', '$1/\\sqrt{\\omega}$', '$1/\\omega$'], c: 2, s: '$\\delta = \\sqrt{\\frac{2}{\\mu\\sigma\\omega}} \\propto \\omega^{-1/2}$.' },
+        { q: 'The wave impedance of free space $Z_0 = \\sqrt{\\mu_0/\\varepsilon_0}$ is approximately:', o: ['$50\\,\\Omega$', '$120\\,\\Omega$', '$377\\,\\Omega$', '$1000\\,\\Omega$'], c: 2, s: '$Z_0 \\approx 120\\pi \\approx 377\\,\\Omega$.' },
+        { q: 'According to the Larmor formula, the total power radiated by an accelerating charge $q$ is proportional to:', o: ['$a$', '$a^2$', '$a^3$', '$\\sqrt{a}$'], c: 1, s: '$P = \\frac{q^2 a^2}{6\\pi\\varepsilon_0 c^3}$.' },
+        { q: 'In a vacuum, the electric and magnetic fields of a plane EM wave are:', o: ['Parallel', 'Perpendicular and in phase', 'Perpendicular and $90^\\circ$ out of phase', 'Antiparallel'], c: 1, s: '$\\mathbf{E}, \\mathbf{B}, \\mathbf{k}$ form a right-handed orthogonal triad in phase.' },
+        { q: 'The Poynting vector $\\mathbf{S} = \\frac{1}{\\mu_0}(\\mathbf{E}\\times\\mathbf{B})$ represents:', o: ['Charge density', 'Energy flux density', 'Momentum density', 'Current density'], c: 1, s: 'Poynting vector gives power per unit area transported by the EM wave.' },
+        { q: 'Which quantity is Lorentz invariant for an electromagnetic field?', o: ['$E^2 + c^2 B^2$', '$E^2 - c^2 B^2$', '$E/B$', '$|\\mathbf{E}\\times\\mathbf{B}|$'], c: 1, s: 'Both $E^2 - c^2B^2$ and $\\mathbf{E}\\cdot\\mathbf{B}$ are Lorentz invariants.' },
+        { q: 'The displacement current density introduced by Maxwell is:', o: ['$\\mu_0\\frac{\\partial\\mathbf{E}}{\\partial t}$', '$\\varepsilon_0\\frac{\\partial\\mathbf{E}}{\\partial t}$', '$\\sigma\\mathbf{E}$', '$\\nabla\\times\\mathbf{B}$'], c: 1, s: '$\\mathbf{J}_d = \\varepsilon_0\\frac{\\partial\\mathbf{E}}{\\partial t}$.' }
       ],
       'Mathematical Physics': [
         { q: 'The value of the contour integral $\\oint_{|z|=2} \\frac{dz}{z-1}$ is:', o: ['$0$', '$\\pi i$', '$2\\pi i$', '$4\\pi i$'], c: 2, s: 'By Cauchy\'s integral formula, the pole $z=1$ lies inside $|z|=2$, giving $2\\pi i$.' },
-        { q: 'The Gamma function $\\Gamma(1/2)$ equals:', o: ['$\\pi$', '$\\sqrt{\\pi}$', '$\\pi/2$', '$1$'], c: 1, s: 'Standard identity: $\\Gamma(1/2) = \\sqrt{\\pi}$.' }
+        { q: 'The Gamma function $\\Gamma(1/2)$ equals:', o: ['$\\pi$', '$\\sqrt{\\pi}$', '$\\pi/2$', '$1$'], c: 1, s: 'Standard identity: $\\Gamma(1/2) = \\sqrt{\\pi}$.' },
+        { q: 'The value of $\\Gamma(5)$ is:', o: ['$120$', '$24$', '$6$', '$12$'], c: 1, s: '$\\Gamma(n) = (n-1)!$, so $\\Gamma(5) = 4! = 24$.' },
+        { q: 'The integral $\\int_{-1}^{1} P_2(x) P_3(x)\\,dx$ equals:', o: ['$0$', '$1$', '$2/5$', '$2/7$'], c: 0, s: 'Legendre polynomials are orthogonal on $[-1, 1]$ for $m \\neq n$.' },
+        { q: 'The integral $\\int_{-1}^{1} [P_2(x)]^2\\,dx$ equals:', o: ['$2/3$', '$2/5$', '$2/7$', '$1$'], c: 1, s: '$\\int_{-1}^1 [P_n(x)]^2 dx = \\frac{2}{2n+1}$; for $n=2$, it is $2/5$.' },
+        { q: 'The Dirac delta integral $\\int_{-\\infty}^{\\infty} e^{2x}\\delta(x-1)\\,dx$ equals:', o: ['$1$', '$e$', '$e^2$', '$0$'], c: 2, s: 'Sifting property gives $f(1) = e^2$.' },
+        { q: 'The Fourier transform of a Gaussian function $e^{-ax^2}$ is:', o: ['A Lorentzian', 'A Gaussian', 'A sine wave', 'A delta function'], c: 1, s: 'The Fourier transform of a Gaussian is another Gaussian.' },
+        { q: 'For any square matrix $A$, $\\det(e^A)$ equals:', o: ['$e^{\\det A}$', '$e^{\\operatorname{Tr} A}$', '$\\operatorname{Tr}(e^A)$', '$\\ln(\\det A)$'], c: 1, s: 'Fundamental matrix identity: $\\det(e^A) = e^{\\operatorname{Tr}(A)}$.' }
       ],
       'Statistical Mechanics': [
-        { q: 'For an ideal monatomic gas in 3D, the average kinetic energy per particle is:', o: ['$\\frac{1}{2}k_BT$', '$k_BT$', '$\\frac{3}{2}k_BT$', '$3k_BT$'], c: 2, s: 'Equipartition theorem gives $\\frac{1}{2}k_BT$ per quadratic degree of freedom.' }
+        { q: 'For an ideal monatomic gas in 3D, the average kinetic energy per particle is:', o: ['$\\frac{1}{2}k_BT$', '$k_BT$', '$\\frac{3}{2}k_BT$', '$3k_BT$'], c: 2, s: 'Equipartition theorem gives $\\frac{1}{2}k_BT$ per quadratic degree of freedom.' },
+        { q: 'At $T = 0\\text{ K}$, the Fermi–Dirac distribution function $f(E)$ for $E < E_F$ is:', o: ['$0$', '$1/2$', '$1$', '$\\infty$'], c: 2, s: 'At absolute zero, all states below the Fermi energy are completely occupied.' },
+        { q: 'The Helmholtz free energy $F$ in terms of the canonical partition function $Z$ is:', o: ['$k_BT\\ln Z$', '$-k_BT\\ln Z$', '$-\\frac{\\partial\\ln Z}{\\partial\\beta}$', '$Z e^{-\\beta F}$'], c: 1, s: '$F = -k_BT\\ln Z$.' },
+        { q: 'According to the Stefan–Boltzmann law, blackbody radiated power per unit area is proportional to:', o: ['$T$', '$T^2$', '$T^3$', '$T^4$'], c: 3, s: '$P/A = \\sigma T^4$.' },
+        { q: 'Wien\'s displacement law states that $\\lambda_{\\max} T$ is:', o: ['Proportional to $T$', 'Constant', 'Proportional to $1/T$', 'Zero'], c: 1, s: '$\\lambda_{\\max} T = b \\approx 2.898\\times 10^{-3}\\text{ m}\\cdot\\text{K}$.' },
+        { q: 'Which particles obey Bose–Einstein statistics?', o: ['Electrons', 'Protons', 'Photons', 'Neutrons'], c: 2, s: 'Photons are spin-1 bosons and obey Bose–Einstein statistics.' }
       ],
       'Solid State Physics': [
-        { q: 'The packing fraction of a face-centered cubic (FCC) lattice is:', o: ['$0.52$', '$0.68$', '$0.74$', '$0.34$'], c: 2, s: 'FCC has the highest close-packing efficiency for identical spheres: $\\frac{\\pi\\sqrt{2}}{6} \\approx 0.74$.' }
+        { q: 'The packing fraction of a face-centered cubic (FCC) lattice is:', o: ['$0.52$', '$0.68$', '$0.74$', '$0.34$'], c: 2, s: 'FCC has the highest close-packing efficiency for identical spheres: $\\frac{\\pi\\sqrt{2}}{6} \\approx 0.74$.' },
+        { q: 'The packing fraction of a body-centered cubic (BCC) lattice is:', o: ['$0.52$', '$0.68$', '$0.74$', '$0.34$'], c: 1, s: 'BCC packing fraction is $\\frac{\\pi\\sqrt{3}}{8} \\approx 0.68$.' },
+        { q: 'The packing fraction of a simple cubic (SC) lattice is:', o: ['$0.52$', '$0.68$', '$0.74$', '$0.34$'], c: 0, s: 'SC packing fraction is $\\pi/6 \\approx 0.52$.' },
+        { q: 'At low temperatures ($T \\ll \\Theta_D$), the lattice specific heat of a solid varies as:', o: ['$T$', '$T^2$', '$T^3$', 'Constant'], c: 2, s: 'Debye $T^3$ law: $C_V \\propto T^3$.' },
+        { q: 'The electronic specific heat of a metal at low temperature is proportional to:', o: ['$T$', '$T^2$', '$T^3$', '$e^{-1/T}$'], c: 0, s: '$C_{\\text{el}} = \\gamma T$.' },
+        { q: 'According to Bragg\'s law, constructive interference occurs when:', o: ['$d\\sin\\theta = n\\lambda$', '$2d\\sin\\theta = n\\lambda$', '$2d\\cos\\theta = n\\lambda$', '$d\\tan\\theta = n\\lambda$'], c: 1, s: 'Bragg\'s diffraction condition: $2d\\sin\\theta = n\\lambda$.' }
       ],
       'Electronics': [
-        { q: 'In an ideal operational amplifier, the open-loop voltage gain is:', o: ['$0$', '$1$', '$100$', '$\\infty$'], c: 3, s: 'An ideal op-amp has infinite open-loop gain and infinite input impedance.' }
+        { q: 'In an ideal operational amplifier, the open-loop voltage gain is:', o: ['$0$', '$1$', '$100$', '$\\infty$'], c: 3, s: 'An ideal op-amp has infinite open-loop gain and infinite input impedance.' },
+        { q: 'For an inverting op-amp with $R_{\\text{in}} = 10\\text{ k}\\Omega$ and $R_f = 100\\text{ k}\\Omega$, the voltage gain is:', o: ['$10$', '$-10$', '$11$', '$-11$'], c: 1, s: '$A_v = -R_f/R_{\\text{in}} = -10$.' },
+        { q: 'According to De Morgan\'s theorem, $\\overline{A\\cdot B}$ equals:', o: ['$\\bar{A}\\cdot\\bar{B}$', '$\\bar{A} + \\bar{B}$', '$A + B$', '$A\\cdot B$'], c: 1, s: '$\\overline{A\\cdot B} = \\bar{A} + \\bar{B}$.' },
+        { q: 'The relation between BJT current gains $\\alpha$ and $\\beta$ is:', o: ['$\\beta = \\frac{\\alpha}{1+\\alpha}$', '$\\beta = \\frac{\\alpha}{1-\\alpha}$', '$\\beta = 1 - \\alpha$', '$\\beta = 1/\\alpha$'], c: 1, s: '$\\beta = \\frac{\\alpha}{1-\\alpha}$.' },
+        { q: 'The cutoff frequency of a first-order RC low-pass filter is:', o: ['$\\frac{1}{RC}$', '$\\frac{1}{2\\pi RC}$', '$\\frac{2\\pi}{RC}$', '$2\\pi RC$'], c: 1, s: '$f_c = \\frac{1}{2\\pi RC}$.' }
       ],
       'Atomic & Molecular': [
-        { q: 'The fine structure of spectral lines arises due to:', o: ['Zeeman effect', 'Spin-orbit coupling', 'Hyperfine interaction', 'Stark effect'], c: 1, s: 'Spin-orbit coupling $\\mathbf{L}\\cdot\\mathbf{S}$ splits levels with the same $n, l$ into different $j$.' }
+        { q: 'The fine structure of spectral lines arises due to:', o: ['Zeeman effect', 'Spin-orbit coupling', 'Hyperfine interaction', 'Stark effect'], c: 1, s: 'Spin-orbit coupling $\\mathbf{L}\\cdot\\mathbf{S}$ splits levels with the same $n, l$ into different $j$.' },
+        { q: 'The selection rule for pure rotational transitions in a rigid diatomic rotor is:', o: ['$\\Delta J = 0$', '$\\Delta J = \\pm 1$', '$\\Delta J = \\pm 2$', '$\\Delta J = \\pm 3$'], c: 1, s: 'IR/microwave rotational spectroscopy requires $\\Delta J = \\pm 1$.' },
+        { q: 'The selection rule for pure rotational Raman spectroscopy is:', o: ['$\\Delta J = 0, \\pm 1$', '$\\Delta J = 0, \\pm 2$', '$\\Delta J = \\pm 1$', '$\\Delta J = \\pm 3$'], c: 1, s: 'Raman transitions obey $\\Delta J = 0, \\pm 2$.' },
+        { q: 'The spacing between consecutive lines in a pure rotational spectrum is:', o: ['$B$', '$2B$', '$3B$', '$4B$'], c: 1, s: '$\\Delta\\tilde{\\nu} = 2B$.' },
+        { q: 'Moseley\'s law states that the square root of the characteristic X-ray frequency is proportional to:', o: ['$Z$', '$Z-b$', '$Z^2$', '$\\sqrt{Z}$'], c: 1, s: '$\\sqrt{\\nu} = a(Z-b)$.' }
       ],
       'Nuclear & Particle': [
-        { q: 'Which of the following is a magic number of nucleons?', o: ['$14$', '$28$', '$36$', '$42$'], c: 1, s: 'Nuclear magic numbers are $2, 8, 20, 28, 50, 82, 126$.' }
+        { q: 'Which of the following is a magic number of nucleons?', o: ['$14$', '$28$', '$36$', '$42$'], c: 1, s: 'Nuclear magic numbers are $2, 8, 20, 28, 50, 82, 126$.' },
+        { q: 'The nuclear radius $R$ scales with mass number $A$ as:', o: ['$R \\propto A$', '$R \\propto A^{1/2}$', '$R \\propto A^{1/3}$', '$R \\propto A^{2/3}$'], c: 2, s: '$R = R_0 A^{1/3}$ with $R_0 \\approx 1.2\\text{ fm}$.' },
+        { q: 'The relation between half-life $T_{1/2}$ and decay constant $\\lambda$ is:', o: ['$T_{1/2} = \\lambda\\ln 2$', '$T_{1/2} = \\frac{\\ln 2}{\\lambda}$', '$T_{1/2} = \\frac{1}{\\lambda}$', '$T_{1/2} = 2\\lambda$'], c: 1, s: '$T_{1/2} = \\frac{\\ln 2}{\\lambda} \\approx \\frac{0.693}{\\lambda}$.' },
+        { q: 'In the Gell-Mann–Nishijima formula, electric charge $Q$ equals:', o: ['$I_3 + B + S$', '$I_3 + \\frac{B+S}{2}$', '$I_3 + \\frac{B-S}{2}$', '$2I_3 + B$'], c: 1, s: '$Q = I_3 + \\frac{B+S}{2}$.' },
+        { q: 'Which interaction is responsible for beta decay?', o: ['Strong force', 'Electromagnetic force', 'Weak nuclear force', 'Gravitational force'], c: 2, s: 'Beta decay is mediated by the weak nuclear interaction.' }
       ]
     };
 
     const jeeSeeds = {
       'Mechanics': [
-        { q: 'A projectile has maximum horizontal range when the angle of projection is:', o: ['$30^\\circ$', '$45^\\circ$', '$60^\\circ$', '$90^\\circ$'], c: 1, s: '$R = \\frac{u^2 \\sin 2\\theta}{g}$ is maximum when $\\sin 2\\theta = 1 \\Rightarrow \\theta = 45^\\circ$.' }
+        { q: 'A projectile has maximum horizontal range when the angle of projection is:', o: ['$30^\\circ$', '$45^\\circ$', '$60^\\circ$', '$90^\\circ$'], c: 1, s: '$R = \\frac{u^2 \\sin 2\\theta}{g}$ is maximum when $\\sin 2\\theta = 1 \\Rightarrow \\theta = 45^\\circ$.' },
+        { q: 'The escape velocity from the surface of the Earth is approximately:', o: ['$7.9\\text{ km/s}$', '$11.2\\text{ km/s}$', '$9.8\\text{ km/s}$', '$15.0\\text{ km/s}$'], c: 1, s: '$v_e = \\sqrt{2gR} \\approx 11.2\\text{ km/s}$.' },
+        { q: 'The time period of a simple pendulum depends on:', o: ['Mass of bob', 'Length $L$ and $g$', 'Amplitude (small)', 'Material of bob'], c: 1, s: '$T = 2\\pi\\sqrt{L/g}$.' },
+        { q: 'The SI unit of impulse is the same as that of:', o: ['Force', 'Work', 'Linear momentum', 'Power'], c: 2, s: 'Impulse $J = F\\Delta t = \\Delta p$.' },
+        { q: 'Bernoulli\'s theorem is a consequence of conservation of:', o: ['Mass', 'Momentum', 'Energy', 'Angular momentum'], c: 2, s: 'Bernoulli\'s equation expresses conservation of energy for an ideal fluid.' }
       ],
       'Electromagnetism': [
-        { q: 'The SI unit of magnetic flux is:', o: ['Tesla', 'Weber', 'Henry', 'Farad'], c: 1, s: 'Magnetic flux $\\Phi_B = \\mathbf{B}\\cdot\\mathbf{A}$ has SI unit Weber (Wb).' }
+        { q: 'The SI unit of magnetic flux is:', o: ['Tesla', 'Weber', 'Henry', 'Farad'], c: 1, s: 'Magnetic flux $\\Phi_B = \\mathbf{B}\\cdot\\mathbf{A}$ has SI unit Weber (Wb).' },
+        { q: 'The SI unit of self-inductance is:', o: ['Tesla', 'Weber', 'Henry', 'Ohm'], c: 2, s: 'Self-inductance $L$ is measured in Henry (H).' },
+        { q: 'At resonance in a series LCR circuit, the impedance $Z$ equals:', o: ['$X_L$', '$X_C$', '$R$', '$0$'], c: 2, s: 'At resonance $X_L = X_C$, so $Z = R$.' },
+        { q: 'The magnetic field inside a long straight current-carrying solenoid is:', o: ['Zero', 'Uniform', 'Inversely proportional to $r$', 'Proportional to $r$'], c: 1, s: '$B = \\mu_0 n I$ is uniform inside.' }
       ],
       'Optics': [
-        { q: 'In Young\'s double slit experiment, fringe width $\\beta$ is directly proportional to:', o: ['Slit separation $d$', 'Wavelength $\\lambda$', '$1/D$', '$\\lambda^2$'], c: 1, s: '$\\beta = \\frac{\\lambda D}{d}$, so $\\beta \\propto \\lambda$.' }
+        { q: 'In Young\'s double slit experiment, fringe width $\\beta$ is directly proportional to:', o: ['Slit separation $d$', 'Wavelength $\\lambda$', '$1/D$', '$\\lambda^2$'], c: 1, s: '$\\beta = \\frac{\\lambda D}{d}$, so $\\beta \\propto \\lambda$.' },
+        { q: 'The power of a lens of focal length $+50\\text{ cm}$ is:', o: ['$+0.5\\text{ D}$', '$+2\\text{ D}$', '$-2\\text{ D}$', '$+5\\text{ D}$'], c: 1, s: '$P = 1/f(\\text{m}) = 1/0.5 = +2\\text{ D}$.' },
+        { q: 'Total internal reflection occurs when light travels from:', o: ['Rarer to denser medium', 'Denser to rarer medium ($i > i_c$)', 'Vacuum to glass', 'Air to water'], c: 1, s: 'Requires $n_1 > n_2$ and angle of incidence greater than critical angle.' }
       ],
       'Thermodynamics': [
-        { q: 'An isothermal process in an ideal gas keeps which quantity constant?', o: ['Pressure', 'Volume', 'Temperature', 'Entropy'], c: 2, s: 'Isothermal means constant temperature ($\\Delta T = 0$).' }
+        { q: 'An isothermal process in an ideal gas keeps which quantity constant?', o: ['Pressure', 'Volume', 'Temperature', 'Entropy'], c: 2, s: 'Isothermal means constant temperature ($\\Delta T = 0$).' },
+        { q: 'For a reversible Carnot engine operating between $300\\text{ K}$ and $600\\text{ K}$, the efficiency is:', o: ['$25\\%$', '$50\\%$', '$75\\%$', '$100\\%$'], c: 1, s: '$\\eta = 1 - \\frac{300}{600} = 0.5 = 50\\%$.' },
+        { q: 'Mayer\'s relation for an ideal gas is:', o: ['$C_P + C_V = R$', '$C_P - C_V = R$', '$C_P/C_V = R$', '$C_V - C_P = R$'], c: 1, s: 'Fundamental relation: $C_P - C_V = R$.' }
       ],
       'Modern Physics': [
-        { q: 'The de Broglie wavelength of a particle of momentum $p$ is:', o: ['$hp$', '$h/p$', '$p/h$', '$h/p^2$'], c: 1, s: 'de Broglie relation: $\\lambda = h/p$.' }
+        { q: 'The de Broglie wavelength of a particle of momentum $p$ is:', o: ['$hp$', '$h/p$', '$p/h$', '$h/p^2$'], c: 1, s: 'de Broglie relation: $\\lambda = h/p$.' },
+        { q: 'The energy of the ground state of the hydrogen atom is:', o: ['$-13.6\\text{ eV}$', '$-3.4\\text{ eV}$', '$-1.51\\text{ eV}$', '$+13.6\\text{ eV}$'], c: 0, s: '$E_1 = -13.6/1^2 = -13.6\\text{ eV}$.' },
+        { q: 'The photoelectric effect confirms the:', o: ['Wave nature of light', 'Particle nature of light', 'Interference of light', 'Polarization of light'], c: 1, s: 'Einstein explained it using light quanta (photons).' }
       ]
     };
 
@@ -772,26 +860,16 @@
             driveUrl: ''
           });
         }
-        const seeds = netSeeds[subj] || netSeeds['Quantum Mechanics'];
-        for (let i = 0; i < 50; i++) {
-          const seed = seeds[i % seeds.length];
+        const seeds = netSeeds[subj] || [];
+        seeds.forEach((seed, i) => {
           APP_DATA.net_set.quizzes.push({
             id: `net-q-${si}-${i}`,
             chapter: subj,
             exam: examsNet[i % examsNet.length],
-            question: `${seed.q} ${i >= seeds.length ? `(Set ${i + 1})` : ''}`,
+            question: seed.q,
             options: seed.o,
             correct: seed.c,
             solution: seed.s
-          });
-        }
-        const fList = formulaBankNet[subj] || [];
-        fList.forEach((f, fi) => {
-          APP_DATA.net_set.formulas.push({
-            id: `net-f-${si}-${fi + 1}`,
-            chapter: subj,
-            title: f.t,
-            latex: f.l
           });
         });
       });
@@ -814,26 +892,16 @@
             driveUrl: ''
           });
         }
-        const seeds = jeeSeeds[subj] || jeeSeeds['Mechanics'];
-        for (let i = 0; i < 50; i++) {
-          const seed = seeds[i % seeds.length];
+        const seeds = jeeSeeds[subj] || [];
+        seeds.forEach((seed, i) => {
           APP_DATA.jee_neet.quizzes.push({
             id: `jee-q-${si}-${i}`,
             chapter: subj,
             exam: examsJee[i % examsJee.length],
-            question: `${seed.q} ${i >= seeds.length ? `(Set ${i + 1})` : ''}`,
+            question: seed.q,
             options: seed.o,
             correct: seed.c,
             solution: seed.s
-          });
-        }
-        const jfList = formulaBankJee[subj] || [];
-        jfList.forEach((f, fi) => {
-          APP_DATA.jee_neet.formulas.push({
-            id: `jee-f-${si}-${fi + 1}`,
-            chapter: subj,
-            title: f.t,
-            latex: f.l
           });
         });
       });
