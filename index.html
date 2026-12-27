@@ -341,7 +341,11 @@
         { q: 'The number of degrees of freedom of a rigid body moving freely in 3D space is:', o: ['$3$', '$4$', '$5$', '$6$'], c: 3, s: '3 translational + 3 rotational degrees of freedom = 6.' },
         { q: 'The relation between phase-space volume and time evolution is stated by:', o: ['Gauss\'s theorem', 'Liouville\'s theorem', 'Noether\'s theorem', 'Bertrand\'s theorem'], c: 1, s: 'Liouville\'s theorem states that phase-space density is conserved along trajectories.' },
         { q: 'According to Bertrand\'s theorem, the only central potentials for which all bounded orbits are closed are:', o: ['$r^{-1}$ and $r^2$', '$r^{-2}$ and $r^2$', '$r^{-1}$ and $r$', '$r^{-3}$ and $r^2$'], c: 0, s: 'Kepler ($-k/r$) and isotropic harmonic oscillator ($\\frac{1}{2}kr^2$).' },
-        { q: 'For a particle moving in a circle under gravity, the escape velocity from Earth\'s surface is $v_e = \\sqrt{2}v_o$. Here $v_o$ is:', o: ['Terminal velocity', 'Orbital velocity', 'Drift velocity', 'Group velocity'], c: 1, s: '$v_e = \\sqrt{2gR}$ and $v_o = \\sqrt{gR}$.' }
+        { q: 'For a particle moving in a circle under gravity, the escape velocity from Earth\'s surface is $v_e = \\sqrt{2}v_o$. Here $v_o$ is:', o: ['Terminal velocity', 'Orbital velocity', 'Drift velocity', 'Group velocity'], c: 1, s: '$v_e = \\sqrt{2gR}$ and $v_o = \\sqrt{gR}$.' },
+        { q: 'The Lagrangian of a simple pendulum of length $l$ and mass $m$ is:', o: ['$\\frac{1}{2}ml^2\\dot{\\theta}^2 + mgl\\cos\\theta$', '$\\frac{1}{2}ml^2\\dot{\\theta}^2 - mgl\\cos\\theta$', '$\\frac{1}{2}ml^2\\dot{\\theta}^2 - mgl\\sin\\theta$', '$ml^2\\dot{\\theta}^2 + mgl\\cos\\theta$'], c: 0, s: '$T = \\frac{1}{2}ml^2\\dot{\\theta}^2$ and $V = -mgl\\cos\\theta$, so $L = T - V$.' },
+        { q: 'For a relativistic particle with rest mass $m_0$ and speed $v = 0.6c$, the Lorentz factor $\\gamma$ is:', o: ['$1.15$', '$1.25$', '$1.50$', '$2.00$'], c: 1, s: '$\\gamma = 1/\\sqrt{1 - 0.36} = 1/0.8 = 1.25$.' },
+        { q: 'If the kinetic energy of a relativistic particle equals its rest mass energy $m_0c^2$, its speed is:', o: ['$c/2$', '$\\frac{\\sqrt{3}}{2}c$', '$c/\\sqrt{2}$', '$0.8c$'], c: 1, s: '$E = \\gamma m_0c^2 = 2m_0c^2 \\Rightarrow \\gamma = 2 \\Rightarrow v = \\frac{\\sqrt{3}}{2}c$.' },
+        { q: 'The action integral $S = \\int_{t_1}^{t_2} L\\,dt$ has the same dimensions as:', o: ['Force', 'Angular momentum', 'Energy', 'Momentum'], c: 1, s: 'Energy $\\times$ time = Angular momentum ($\\text{J}\\cdot\\text{s}$).' }
       ],
       'Electrodynamics': [
         { q: 'A point charge $+q$ is at distance $a$ from a grounded conducting sphere of radius $R$. The image charge is:', o: ['$-q$', '$-(R/a)q$', '$-(a/R)q$', '$-(R^2/a^2)q$'], c: 1, s: 'Method of images yields $q\' = -(R/a)q$ at $b = R^2/a$.' },
@@ -353,7 +357,11 @@
         { q: 'In a vacuum, the electric and magnetic fields of a plane EM wave are:', o: ['Parallel', 'Perpendicular and in phase', 'Perpendicular and $90^\\circ$ out of phase', 'Antiparallel'], c: 1, s: '$\\mathbf{E}, \\mathbf{B}, \\mathbf{k}$ form a right-handed orthogonal triad in phase.' },
         { q: 'The Poynting vector $\\mathbf{S} = \\frac{1}{\\mu_0}(\\mathbf{E}\\times\\mathbf{B})$ represents:', o: ['Charge density', 'Energy flux density', 'Momentum density', 'Current density'], c: 1, s: 'Poynting vector gives power per unit area transported by the EM wave.' },
         { q: 'Which quantity is Lorentz invariant for an electromagnetic field?', o: ['$E^2 + c^2 B^2$', '$E^2 - c^2 B^2$', '$E/B$', '$|\\mathbf{E}\\times\\mathbf{B}|$'], c: 1, s: 'Both $E^2 - c^2B^2$ and $\\mathbf{E}\\cdot\\mathbf{B}$ are Lorentz invariants.' },
-        { q: 'The displacement current density introduced by Maxwell is:', o: ['$\\mu_0\\frac{\\partial\\mathbf{E}}{\\partial t}$', '$\\varepsilon_0\\frac{\\partial\\mathbf{E}}{\\partial t}$', '$\\sigma\\mathbf{E}$', '$\\nabla\\times\\mathbf{B}$'], c: 1, s: '$\\mathbf{J}_d = \\varepsilon_0\\frac{\\partial\\mathbf{E}}{\\partial t}$.' }
+        { q: 'The displacement current density introduced by Maxwell is:', o: ['$\\mu_0\\frac{\\partial\\mathbf{E}}{\\partial t}$', '$\\varepsilon_0\\frac{\\partial\\mathbf{E}}{\\partial t}$', '$\\sigma\\mathbf{E}$', '$\\nabla\\times\\mathbf{B}$'], c: 1, s: '$\\mathbf{J}_d = \\varepsilon_0\\frac{\\partial\\mathbf{E}}{\\partial t}$.' },
+        { q: 'The electric field inside a uniformly charged hollow spherical shell of radius $R$ is:', o: ['$kQ/R^2$', '$kQ/r^2$', '$0$', '$kQr/R^3$'], c: 2, s: 'By Gauss\'s law, enclosed charge is zero for $r < R$, so $E = 0$.' },
+        { q: 'The capacitance of an isolated conducting sphere of radius $R$ in vacuum is:', o: ['$4\\pi\\varepsilon_0 R$', '$\\varepsilon_0 R$', '$4\\pi\\varepsilon_0/R$', '$2\\pi\\varepsilon_0 R$'], c: 0, s: '$C = Q/V = 4\\pi\\varepsilon_0 R$.' },
+        { q: 'In a rectangular waveguide of dimensions $a > b$, the dominant mode is:', o: ['$TE_{01}$', '$TE_{10}$', '$TM_{11}$', '$TEM$'], c: 1, s: '$TE_{10}$ has the lowest cutoff frequency $\\omega_c = \\pi c/a$.' },
+        { q: 'The average power radiated by an oscillating electric dipole scales with frequency $\\omega$ as:', o: ['$\\omega$', '$\\omega^2$', '$\\omega^3$', '$\\omega^4$'], c: 3, s: '$\\langle P \\rangle = \\frac{\\mu_0 p_0^2 \\omega^4}{12\\pi c} \\propto \\omega^4$.' }
       ],
       'Mathematical Physics': [
         { q: 'The value of the contour integral $\\oint_{|z|=2} \\frac{dz}{z-1}$ is:', o: ['$0$', '$\\pi i$', '$2\\pi i$', '$4\\pi i$'], c: 2, s: 'By Cauchy\'s integral formula, the pole $z=1$ lies inside $|z|=2$, giving $2\\pi i$.' },
@@ -363,7 +371,11 @@
         { q: 'The integral $\\int_{-1}^{1} [P_2(x)]^2\\,dx$ equals:', o: ['$2/3$', '$2/5$', '$2/7$', '$1$'], c: 1, s: '$\\int_{-1}^1 [P_n(x)]^2 dx = \\frac{2}{2n+1}$; for $n=2$, it is $2/5$.' },
         { q: 'The Dirac delta integral $\\int_{-\\infty}^{\\infty} e^{2x}\\delta(x-1)\\,dx$ equals:', o: ['$1$', '$e$', '$e^2$', '$0$'], c: 2, s: 'Sifting property gives $f(1) = e^2$.' },
         { q: 'The Fourier transform of a Gaussian function $e^{-ax^2}$ is:', o: ['A Lorentzian', 'A Gaussian', 'A sine wave', 'A delta function'], c: 1, s: 'The Fourier transform of a Gaussian is another Gaussian.' },
-        { q: 'For any square matrix $A$, $\\det(e^A)$ equals:', o: ['$e^{\\det A}$', '$e^{\\operatorname{Tr} A}$', '$\\operatorname{Tr}(e^A)$', '$\\ln(\\det A)$'], c: 1, s: 'Fundamental matrix identity: $\\det(e^A) = e^{\\operatorname{Tr}(A)}$.' }
+        { q: 'For any square matrix $A$, $\\det(e^A)$ equals:', o: ['$e^{\\det A}$', '$e^{\\operatorname{Tr} A}$', '$\\operatorname{Tr}(e^A)$', '$\\ln(\\det A)$'], c: 1, s: 'Fundamental matrix identity: $\\det(e^A) = e^{\\operatorname{Tr}(A)}$.' },
+        { q: 'The eigenvalues of a Hermitian matrix are always:', o: ['Purely imaginary', 'Real', 'Complex conjugates', 'Zero'], c: 1, s: 'Hermitian operators/matrices ($A^\\dagger = A$) always have real eigenvalues.' },
+        { q: 'The eigenvalues of a unitary matrix always have modulus equal to:', o: ['$0$', '$1$', '$2$', '$\\infty$'], c: 1, s: 'Unitary matrices ($U^\\dagger U = I$) satisfy $|\\lambda| = 1$.' },
+        { q: 'The value of the Beta function $B(1/2, 1/2)$ is:', o: ['$\\sqrt{\\pi}$', '$\\pi$', '$\\pi/2$', '$1$'], c: 1, s: '$B(1/2, 1/2) = \\frac{\\Gamma(1/2)^2}{\\Gamma(1)} = \\pi$.' },
+        { q: 'The curl of the gradient of any smooth scalar field $\\phi$ is:', o: ['$\\nabla^2\\phi$', '$\\mathbf{0}$', '$1$', '$\\nabla\\phi$'], c: 1, s: 'Standard vector identity: $\\nabla\\times(\\nabla\\phi) = \\mathbf{0}$.' }
       ],
       'Statistical Mechanics': [
         { q: 'For an ideal monatomic gas in 3D, the average kinetic energy per particle is:', o: ['$\\frac{1}{2}k_BT$', '$k_BT$', '$\\frac{3}{2}k_BT$', '$3k_BT$'], c: 2, s: 'Equipartition theorem gives $\\frac{1}{2}k_BT$ per quadratic degree of freedom.' },
@@ -371,7 +383,11 @@
         { q: 'The Helmholtz free energy $F$ in terms of the canonical partition function $Z$ is:', o: ['$k_BT\\ln Z$', '$-k_BT\\ln Z$', '$-\\frac{\\partial\\ln Z}{\\partial\\beta}$', '$Z e^{-\\beta F}$'], c: 1, s: '$F = -k_BT\\ln Z$.' },
         { q: 'According to the Stefan–Boltzmann law, blackbody radiated power per unit area is proportional to:', o: ['$T$', '$T^2$', '$T^3$', '$T^4$'], c: 3, s: '$P/A = \\sigma T^4$.' },
         { q: 'Wien\'s displacement law states that $\\lambda_{\\max} T$ is:', o: ['Proportional to $T$', 'Constant', 'Proportional to $1/T$', 'Zero'], c: 1, s: '$\\lambda_{\\max} T = b \\approx 2.898\\times 10^{-3}\\text{ m}\\cdot\\text{K}$.' },
-        { q: 'Which particles obey Bose–Einstein statistics?', o: ['Electrons', 'Protons', 'Photons', 'Neutrons'], c: 2, s: 'Photons are spin-1 bosons and obey Bose–Einstein statistics.' }
+        { q: 'Which particles obey Bose–Einstein statistics?', o: ['Electrons', 'Protons', 'Photons', 'Neutrons'], c: 2, s: 'Photons are spin-1 bosons and obey Bose–Einstein statistics.' },
+        { q: 'For a classical 1D harmonic oscillator at temperature $T$, the average energy is:', o: ['$\\frac{1}{2}k_BT$', '$k_BT$', '$\\frac{3}{2}k_BT$', '$2k_BT$'], c: 1, s: 'One kinetic + one potential quadratic term $\\implies \\frac{1}{2}k_BT + \\frac{1}{2}k_BT = k_BT$.' },
+        { q: 'The ratio $C_P/C_V$ for an ideal monatomic gas is:', o: ['$7/5$', '$5/3$', '$4/3$', '$3/2$'], c: 1, s: 'For $f = 3$, $\\gamma = 1 + 2/3 = 5/3$.' },
+        { q: 'For a photon gas, the pressure $P$ is related to energy density $u$ by:', o: ['$P = u$', '$P = u/3$', '$P = 2u/3$', '$P = u/2$'], c: 1, s: 'Relativistic/photon gas equation of state: $P = u/3$.' },
+        { q: 'The entropy of a perfectly ordered crystal at $T = 0\\text{ K}$ is:', o: ['$k_B\\ln 2$', '$0$', '$\\infty$', '$R$'], c: 1, s: 'By the Third Law of Thermodynamics, $\\Omega = 1 \\implies S = k_B\\ln 1 = 0$.' }
       ],
       'Solid State Physics': [
         { q: 'The packing fraction of a face-centered cubic (FCC) lattice is:', o: ['$0.52$', '$0.68$', '$0.74$', '$0.34$'], c: 2, s: 'FCC has the highest close-packing efficiency for identical spheres: $\\frac{\\pi\\sqrt{2}}{6} \\approx 0.74$.' },
@@ -379,28 +395,50 @@
         { q: 'The packing fraction of a simple cubic (SC) lattice is:', o: ['$0.52$', '$0.68$', '$0.74$', '$0.34$'], c: 0, s: 'SC packing fraction is $\\pi/6 \\approx 0.52$.' },
         { q: 'At low temperatures ($T \\ll \\Theta_D$), the lattice specific heat of a solid varies as:', o: ['$T$', '$T^2$', '$T^3$', 'Constant'], c: 2, s: 'Debye $T^3$ law: $C_V \\propto T^3$.' },
         { q: 'The electronic specific heat of a metal at low temperature is proportional to:', o: ['$T$', '$T^2$', '$T^3$', '$e^{-1/T}$'], c: 0, s: '$C_{\\text{el}} = \\gamma T$.' },
-        { q: 'According to Bragg\'s law, constructive interference occurs when:', o: ['$d\\sin\\theta = n\\lambda$', '$2d\\sin\\theta = n\\lambda$', '$2d\\cos\\theta = n\\lambda$', '$d\\tan\\theta = n\\lambda$'], c: 1, s: 'Bragg\'s diffraction condition: $2d\\sin\\theta = n\\lambda$.' }
+        { q: 'According to Bragg\'s law, constructive interference occurs when:', o: ['$d\\sin\\theta = n\\lambda$', '$2d\\sin\\theta = n\\lambda$', '$2d\\cos\\theta = n\\lambda$', '$d\\tan\\theta = n\\lambda$'], c: 1, s: 'Bragg\'s diffraction condition: $2d\\sin\\theta = n\\lambda$.' },
+        { q: 'The coordination number of a face-centered cubic (FCC) lattice is:', o: ['$6$', '$8$', '$12$', '$4$'], c: 2, s: 'Each atom in FCC has 12 nearest neighbors.' },
+        { q: 'The number of atoms per unit cell in a BCC lattice is:', o: ['$1$', '$2$', '$4$', '$6$'], c: 1, s: 'BCC has $8\\times\\frac{1}{8} + 1 = 2$ atoms per unit cell.' },
+        { q: 'In a Type-I superconductor below $T_c$, the magnetic susceptibility $\\chi$ is:', o: ['$0$', '$+1$', '$-1$', '$\\infty$'], c: 2, s: 'Perfect diamagnetism (Meissner effect): $B = 0 \\implies \\chi = -1$.' },
+        { q: 'The Hall coefficient of a metal with only free electrons of density $n$ is:', o: ['$+1/ne$', '$-1/ne$', '$ne$', '$-ne$'], c: 1, s: '$R_H = -1/(ne)$ for electron conduction.' }
       ],
       'Electronics': [
         { q: 'In an ideal operational amplifier, the open-loop voltage gain is:', o: ['$0$', '$1$', '$100$', '$\\infty$'], c: 3, s: 'An ideal op-amp has infinite open-loop gain and infinite input impedance.' },
         { q: 'For an inverting op-amp with $R_{\\text{in}} = 10\\text{ k}\\Omega$ and $R_f = 100\\text{ k}\\Omega$, the voltage gain is:', o: ['$10$', '$-10$', '$11$', '$-11$'], c: 1, s: '$A_v = -R_f/R_{\\text{in}} = -10$.' },
         { q: 'According to De Morgan\'s theorem, $\\overline{A\\cdot B}$ equals:', o: ['$\\bar{A}\\cdot\\bar{B}$', '$\\bar{A} + \\bar{B}$', '$A + B$', '$A\\cdot B$'], c: 1, s: '$\\overline{A\\cdot B} = \\bar{A} + \\bar{B}$.' },
         { q: 'The relation between BJT current gains $\\alpha$ and $\\beta$ is:', o: ['$\\beta = \\frac{\\alpha}{1+\\alpha}$', '$\\beta = \\frac{\\alpha}{1-\\alpha}$', '$\\beta = 1 - \\alpha$', '$\\beta = 1/\\alpha$'], c: 1, s: '$\\beta = \\frac{\\alpha}{1-\\alpha}$.' },
-        { q: 'The cutoff frequency of a first-order RC low-pass filter is:', o: ['$\\frac{1}{RC}$', '$\\frac{1}{2\\pi RC}$', '$\\frac{2\\pi}{RC}$', '$2\\pi RC$'], c: 1, s: '$f_c = \\frac{1}{2\\pi RC}$.' }
+        { q: 'The cutoff frequency of a first-order RC low-pass filter is:', o: ['$\\frac{1}{RC}$', '$\\frac{1}{2\\pi RC}$', '$\\frac{2\\pi}{RC}$', '$2\\pi RC$'], c: 1, s: '$f_c = \\frac{1}{2\\pi RC}$.' },
+        { q: 'For a non-inverting op-amp with $R_1 = 10\\text{ k}\\Omega$ and $R_f = 90\\text{ k}\\Omega$, the closed-loop voltage gain is:', o: ['$9$', '$-9$', '$10$', '$-10$'], c: 2, s: '$A_v = 1 + R_f/R_1 = 1 + 9 = 10$.' },
+        { q: 'The minimum number of NAND gates required to implement an XOR gate is:', o: ['$2$', '$3$', '$4$', '$5$'], c: 2, s: 'A standard XOR gate requires 4 two-input NAND gates.' },
+        { q: 'The Barkhausen criterion for sustained sinusoidal oscillations is:', o: ['$A\\beta = 0$', '$|A\\beta| < 1$', '$A\\beta = 1$', '$|A\\beta| = 2$'], c: 2, s: 'Loop gain magnitude must be $1$ with total phase shift $0^\\circ$ or $360^\\circ$.' },
+        { q: 'A Zener diode is always used as a voltage regulator in:', o: ['Forward bias', 'Reverse breakdown region', 'Cut-off region', 'Saturation region'], c: 1, s: 'Zener breakdown maintains nearly constant voltage across varying load currents.' },
+        { q: 'In a JFET, when $V_{GS} = V_P$ (pinch-off voltage), the drain current $I_D$ is:', o: ['$I_{DSS}$', '$I_{DSS}/2$', '$0$', '$\\infty$'], c: 2, s: '$I_D = I_{DSS}(1 - V_{GS}/V_P)^2 = 0$ at $V_{GS} = V_P$.' },
+        { q: 'According to the Nyquist sampling theorem, the minimum sampling frequency for a signal band-limited to $f_m$ is:', o: ['$f_m$', '$2f_m$', '$f_m/2$', '$4f_m$'], c: 1, s: 'Nyquist rate is $f_s \\ge 2f_m$ to avoid aliasing.' }
       ],
       'Atomic & Molecular': [
         { q: 'The fine structure of spectral lines arises due to:', o: ['Zeeman effect', 'Spin-orbit coupling', 'Hyperfine interaction', 'Stark effect'], c: 1, s: 'Spin-orbit coupling $\\mathbf{L}\\cdot\\mathbf{S}$ splits levels with the same $n, l$ into different $j$.' },
         { q: 'The selection rule for pure rotational transitions in a rigid diatomic rotor is:', o: ['$\\Delta J = 0$', '$\\Delta J = \\pm 1$', '$\\Delta J = \\pm 2$', '$\\Delta J = \\pm 3$'], c: 1, s: 'IR/microwave rotational spectroscopy requires $\\Delta J = \\pm 1$.' },
         { q: 'The selection rule for pure rotational Raman spectroscopy is:', o: ['$\\Delta J = 0, \\pm 1$', '$\\Delta J = 0, \\pm 2$', '$\\Delta J = \\pm 1$', '$\\Delta J = \\pm 3$'], c: 1, s: 'Raman transitions obey $\\Delta J = 0, \\pm 2$.' },
         { q: 'The spacing between consecutive lines in a pure rotational spectrum is:', o: ['$B$', '$2B$', '$3B$', '$4B$'], c: 1, s: '$\\Delta\\tilde{\\nu} = 2B$.' },
-        { q: 'Moseley\'s law states that the square root of the characteristic X-ray frequency is proportional to:', o: ['$Z$', '$Z-b$', '$Z^2$', '$\\sqrt{Z}$'], c: 1, s: '$\\sqrt{\\nu} = a(Z-b)$.' }
+        { q: 'Moseley\'s law states that the square root of the characteristic X-ray frequency is proportional to:', o: ['$Z$', '$Z-b$', '$Z^2$', '$\\sqrt{Z}$'], c: 1, s: '$\\sqrt{\\nu} = a(Z-b)$.' },
+        { q: 'The Landé $g$-factor for a pure orbital state ($S = 0$) is:', o: ['$0$', '$1$', '$2$', '$1/2$'], c: 1, s: 'When $S=0$, $J=L$, so $g_J = 1 + \\frac{L(L+1) + 0 - L(L+1)}{2L(L+1)} = 1$.' },
+        { q: 'The Landé $g$-factor for a pure spin state ($L = 0$) is:', o: ['$0$', '$1$', '$2$', '$3/2$'], c: 2, s: 'When $L=0$, $J=S$, so $g_J = 1 + \\frac{2S(S+1)}{2S(S+1)} = 2$.' },
+        { q: 'Which molecule is microwave (pure rotational) inactive?', o: ['HCl', 'CO', '$\\text{N}_2$', 'NO'], c: 2, s: 'Homonuclear diatomic molecules like $\\text{N}_2$ have zero permanent electric dipole moment.' },
+        { q: 'The ratio of Einstein coefficients $A_{21}/B_{21}$ is proportional to:', o: ['$\\nu$', '$\\nu^2$', '$\\nu^3$', '$\\nu^4$'], c: 2, s: '$A_{21}/B_{21} = 8\\pi h\\nu^3/c^3$.' },
+        { q: 'For the ground state of the hydrogen atom ($1s$), the spectroscopic term symbol is:', o: ['$^2S_{1/2}$', '$^1S_0$', '$^2P_{1/2}$', '$^3S_1$'], c: 0, s: '$L=0, S=1/2 \\implies J=1/2$, multiplicity $2S+1=2$, giving $^2S_{1/2}$.' },
+        { q: 'The linear Stark effect is observed in hydrogen atom levels with:', o: ['$n = 1$ only', '$n \\ge 2$', 'Zero dipole moment', 'All odd $n$ only'], c: 1, s: 'Degenerate states of opposite parity for $n \\ge 2$ exhibit the linear Stark effect.' }
       ],
       'Nuclear & Particle': [
         { q: 'Which of the following is a magic number of nucleons?', o: ['$14$', '$28$', '$36$', '$42$'], c: 1, s: 'Nuclear magic numbers are $2, 8, 20, 28, 50, 82, 126$.' },
         { q: 'The nuclear radius $R$ scales with mass number $A$ as:', o: ['$R \\propto A$', '$R \\propto A^{1/2}$', '$R \\propto A^{1/3}$', '$R \\propto A^{2/3}$'], c: 2, s: '$R = R_0 A^{1/3}$ with $R_0 \\approx 1.2\\text{ fm}$.' },
         { q: 'The relation between half-life $T_{1/2}$ and decay constant $\\lambda$ is:', o: ['$T_{1/2} = \\lambda\\ln 2$', '$T_{1/2} = \\frac{\\ln 2}{\\lambda}$', '$T_{1/2} = \\frac{1}{\\lambda}$', '$T_{1/2} = 2\\lambda$'], c: 1, s: '$T_{1/2} = \\frac{\\ln 2}{\\lambda} \\approx \\frac{0.693}{\\lambda}$.' },
         { q: 'In the Gell-Mann–Nishijima formula, electric charge $Q$ equals:', o: ['$I_3 + B + S$', '$I_3 + \\frac{B+S}{2}$', '$I_3 + \\frac{B-S}{2}$', '$2I_3 + B$'], c: 1, s: '$Q = I_3 + \\frac{B+S}{2}$.' },
-        { q: 'Which interaction is responsible for beta decay?', o: ['Strong force', 'Electromagnetic force', 'Weak nuclear force', 'Gravitational force'], c: 2, s: 'Beta decay is mediated by the weak nuclear interaction.' }
+        { q: 'Which interaction is responsible for beta decay?', o: ['Strong force', 'Electromagnetic force', 'Weak nuclear force', 'Gravitational force'], c: 2, s: 'Beta decay is mediated by the weak nuclear interaction.' },
+        { q: 'According to the nuclear shell model, the ground state spin-parity of $^{17}_8\\text{O}$ is:', o: ['$1/2^+$', '$3/2^+$', '$5/2^+$', '$7/2^-$'], c: 2, s: 'The 9th unpaired neutron occupies the $1d_{5/2}$ orbital, giving $J^\\pi = 5/2^+$.' },
+        { q: 'The quark composition of a proton is:', o: ['$udd$', '$uud$', '$u\\bar{d}$', '$sss$'], c: 1, s: 'A proton consists of two up quarks ($+2/3$) and one down quark ($-1/3$): total charge $+1$.' },
+        { q: 'The quark composition of a $\\pi^+$ meson is:', o: ['$u\\bar{d}$', '$d\\bar{u}$', '$u\\bar{u}$', '$s\\bar{s}$'], c: 0, s: '$u$ ($+2/3$) + $\\bar{d}$ ($+1/3$) gives charge $+1$ and baryon number $0$.' },
+        { q: 'Which particle is the mediator of the strong nuclear force between quarks?', o: ['Photon', 'W/Z boson', 'Gluon', 'Graviton'], c: 2, s: 'Gluons mediate the strong (color) interaction in QCD.' },
+        { q: 'The binding energy per nucleon reaches its maximum value around mass number:', o: ['$A \\approx 4$', '$A \\approx 12$', '$A \\approx 56$', '$A \\approx 238$'], c: 2, s: '$^{56}\\text{Fe}$ and $^{62}\\text{Ni}$ have the highest binding energy per nucleon ($\\sim 8.8\\text{ MeV}$).' },
+        { q: 'Which conservation law is violated in weak interactions?', o: ['Charge', 'Energy', 'Parity', 'Baryon number'], c: 2, s: 'Parity ($P$) is maximally violated in weak interactions such as beta decay.' }
       ]
     };
 
@@ -410,28 +448,63 @@
         { q: 'The escape velocity from the surface of the Earth is approximately:', o: ['$7.9\\text{ km/s}$', '$11.2\\text{ km/s}$', '$9.8\\text{ km/s}$', '$15.0\\text{ km/s}$'], c: 1, s: '$v_e = \\sqrt{2gR} \\approx 11.2\\text{ km/s}$.' },
         { q: 'The time period of a simple pendulum depends on:', o: ['Mass of bob', 'Length $L$ and $g$', 'Amplitude (small)', 'Material of bob'], c: 1, s: '$T = 2\\pi\\sqrt{L/g}$.' },
         { q: 'The SI unit of impulse is the same as that of:', o: ['Force', 'Work', 'Linear momentum', 'Power'], c: 2, s: 'Impulse $J = F\\Delta t = \\Delta p$.' },
-        { q: 'Bernoulli\'s theorem is a consequence of conservation of:', o: ['Mass', 'Momentum', 'Energy', 'Angular momentum'], c: 2, s: 'Bernoulli\'s equation expresses conservation of energy for an ideal fluid.' }
+        { q: 'Bernoulli\'s theorem is a consequence of conservation of:', o: ['Mass', 'Momentum', 'Energy', 'Angular momentum'], c: 2, s: 'Bernoulli\'s equation expresses conservation of energy for an ideal fluid.' },
+        { q: 'The moment of inertia of a uniform solid sphere of mass $M$ and radius $R$ about its diameter is:', o: ['$\\frac{2}{3}MR^2$', '$\\frac{2}{5}MR^2$', '$\\frac{1}{2}MR^2$', '$MR^2$'], c: 1, s: 'Standard formula for solid sphere: $I = \\frac{2}{5}MR^2$.' },
+        { q: 'If the length of a simple pendulum is quadrupled, its time period becomes:', o: ['Halved', 'Doubled', 'Four times', 'Unchanged'], c: 1, s: '$T \\propto \\sqrt{L}$, so $L \\to 4L \\implies T \\to 2T$.' },
+        { q: 'The slope of a velocity–time graph represents:', o: ['Displacement', 'Speed', 'Acceleration', 'Jerk'], c: 2, s: '$a = dv/dt$ is the slope of the $v$–$t$ graph.' },
+        { q: 'The area under a force–time graph gives:', o: ['Work done', 'Power', 'Impulse', 'Kinetic energy'], c: 2, s: '$J = \\int F\\,dt = \\Delta p$.' },
+        { q: 'The dimensional formula of Young\'s modulus is the same as that of:', o: ['Force', 'Pressure', 'Energy', 'Torque'], c: 1, s: 'Young\'s modulus = Stress / Strain = Force / Area, same as pressure ($[ML^{-1}T^{-2}]$).' },
+        { q: 'A body of mass $m$ moving with speed $v$ collides elastically head-on with an identical stationary body. After collision, the first body:', o: ['Rebounds with $-v$', 'Comes to rest', 'Moves with $v/2$', 'Moves with $v$'], c: 1, s: 'Identical masses exchange velocities in a 1D elastic collision.' },
+        { q: 'The excess pressure inside a soap bubble of radius $R$ and surface tension $T$ is:', o: ['$T/R$', '$2T/R$', '$4T/R$', '$8T/R$'], c: 2, s: 'A soap bubble has two free surfaces, giving $\\Delta P = 4T/R$.' }
       ],
       'Electromagnetism': [
         { q: 'The SI unit of magnetic flux is:', o: ['Tesla', 'Weber', 'Henry', 'Farad'], c: 1, s: 'Magnetic flux $\\Phi_B = \\mathbf{B}\\cdot\\mathbf{A}$ has SI unit Weber (Wb).' },
         { q: 'The SI unit of self-inductance is:', o: ['Tesla', 'Weber', 'Henry', 'Ohm'], c: 2, s: 'Self-inductance $L$ is measured in Henry (H).' },
         { q: 'At resonance in a series LCR circuit, the impedance $Z$ equals:', o: ['$X_L$', '$X_C$', '$R$', '$0$'], c: 2, s: 'At resonance $X_L = X_C$, so $Z = R$.' },
-        { q: 'The magnetic field inside a long straight current-carrying solenoid is:', o: ['Zero', 'Uniform', 'Inversely proportional to $r$', 'Proportional to $r$'], c: 1, s: '$B = \\mu_0 n I$ is uniform inside.' }
+        { q: 'The magnetic field inside a long straight current-carrying solenoid is:', o: ['Zero', 'Uniform', 'Inversely proportional to $r$', 'Proportional to $r$'], c: 1, s: '$B = \\mu_0 n I$ is uniform inside.' },
+        { q: 'Two capacitors $C_1$ and $C_2$ connected in parallel have equivalent capacitance:', o: ['$C_1 + C_2$', '$\\frac{C_1 C_2}{C_1 + C_2}$', '$\\sqrt{C_1 C_2}$', '$|C_1 - C_2|$'], c: 0, s: 'In parallel, capacitances add directly: $C_{\\text{eq}} = C_1 + C_2$.' },
+        { q: 'Lenz\'s law is a direct consequence of conservation of:', o: ['Charge', 'Mass', 'Energy', 'Momentum'], c: 2, s: 'Induced current opposes the change to conserve energy.' },
+        { q: 'The power factor $\\cos\\phi$ of a purely inductive AC circuit is:', o: ['$1$', '$0$', '$1/2$', '$-1$'], c: 1, s: 'Phase difference $\\phi = 90^\\circ \\implies \\cos 90^\\circ = 0$.' },
+        { q: 'A step-up transformer increases:', o: ['Power', 'Frequency', 'Voltage', 'Current'], c: 2, s: 'With $N_s > N_p$, $V_s > V_p$ while power remains ideally constant.' },
+        { q: 'A charge $q$ moves parallel to a uniform magnetic field $\\mathbf{B}$. The magnetic force on it is:', o: ['$qvB$', '$qvB/2$', '$0$', '$2qvB$'], c: 2, s: '$\\mathbf{F} = q(\\mathbf{v}\\times\\mathbf{B}) = 0$ when $\\theta = 0^\\circ$.' },
+        { q: 'Kirchhoff\'s junction rule (KCL) is based on conservation of:', o: ['Energy', 'Charge', 'Momentum', 'Flux'], c: 1, s: 'Total current entering a junction equals total current leaving it.' },
+        { q: 'If the distance between two point charges is doubled, the electrostatic force between them becomes:', o: ['Doubled', 'Halved', 'One-fourth', 'Four times'], c: 2, s: 'By Coulomb\'s law, $F \\propto 1/r^2$.' }
       ],
       'Optics': [
         { q: 'In Young\'s double slit experiment, fringe width $\\beta$ is directly proportional to:', o: ['Slit separation $d$', 'Wavelength $\\lambda$', '$1/D$', '$\\lambda^2$'], c: 1, s: '$\\beta = \\frac{\\lambda D}{d}$, so $\\beta \\propto \\lambda$.' },
         { q: 'The power of a lens of focal length $+50\\text{ cm}$ is:', o: ['$+0.5\\text{ D}$', '$+2\\text{ D}$', '$-2\\text{ D}$', '$+5\\text{ D}$'], c: 1, s: '$P = 1/f(\\text{m}) = 1/0.5 = +2\\text{ D}$.' },
-        { q: 'Total internal reflection occurs when light travels from:', o: ['Rarer to denser medium', 'Denser to rarer medium ($i > i_c$)', 'Vacuum to glass', 'Air to water'], c: 1, s: 'Requires $n_1 > n_2$ and angle of incidence greater than critical angle.' }
+        { q: 'Total internal reflection occurs when light travels from:', o: ['Rarer to denser medium', 'Denser to rarer medium ($i > i_c$)', 'Vacuum to glass', 'Air to water'], c: 1, s: 'Requires $n_1 > n_2$ and angle of incidence greater than critical angle.' },
+        { q: 'Which phenomenon proves that light waves are transverse?', o: ['Interference', 'Diffraction', 'Polarization', 'Reflection'], c: 2, s: 'Only transverse waves can be polarized.' },
+        { q: 'Sky appears blue primarily due to:', o: ['Reflection', 'Refraction', 'Rayleigh scattering', 'Dispersion'], c: 2, s: 'Rayleigh scattering intensity $\\propto 1/\\lambda^4$.' },
+        { q: 'For a concave mirror, a virtual and magnified image is formed when the object is placed:', o: ['At infinity', 'At $C$', 'Between $F$ and $C$', 'Between pole $P$ and focus $F$'], c: 3, s: 'Object inside focal length gives virtual, erect, magnified image.' },
+        { q: 'Two thin lenses of power $+4\\text{ D}$ and $-2\\text{ D}$ in contact have net power:', o: ['$+6\\text{ D}$', '$+2\\text{ D}$', '$-2\\text{ D}$', '$-8\\text{ D}$'], c: 1, s: '$P_{\\text{net}} = P_1 + P_2 = +4 - 2 = +2\\text{ D}$.' },
+        { q: 'When light enters from air into glass, which quantity remains unchanged?', o: ['Speed', 'Wavelength', 'Frequency', 'Intensity'], c: 2, s: 'Frequency depends only on the source and does not change with the medium.' },
+        { q: 'According to Malus\'s law, when unpolarized light passes through a polarizer and then an analyzer at $60^\\circ$, the transmitted intensity is:', o: ['$I_0/2$', '$I_0/4$', '$I_0/8$', '$I_0$'], c: 2, s: 'After first polarizer $I_1 = I_0/2$; after analyzer $I = I_1\\cos^2 60^\\circ = I_0/8$.' },
+        { q: 'The focal length of a plane mirror is:', o: ['Zero', '$1\\text{ m}$', 'Infinity', '$-1\\text{ m}$'], c: 2, s: 'Radius of curvature of a plane mirror is infinite, so $f = \\infty$.' }
       ],
       'Thermodynamics': [
         { q: 'An isothermal process in an ideal gas keeps which quantity constant?', o: ['Pressure', 'Volume', 'Temperature', 'Entropy'], c: 2, s: 'Isothermal means constant temperature ($\\Delta T = 0$).' },
         { q: 'For a reversible Carnot engine operating between $300\\text{ K}$ and $600\\text{ K}$, the efficiency is:', o: ['$25\\%$', '$50\\%$', '$75\\%$', '$100\\%$'], c: 1, s: '$\\eta = 1 - \\frac{300}{600} = 0.5 = 50\\%$.' },
-        { q: 'Mayer\'s relation for an ideal gas is:', o: ['$C_P + C_V = R$', '$C_P - C_V = R$', '$C_P/C_V = R$', '$C_V - C_P = R$'], c: 1, s: 'Fundamental relation: $C_P - C_V = R$.' }
+        { q: 'Mayer\'s relation for an ideal gas is:', o: ['$C_P + C_V = R$', '$C_P - C_V = R$', '$C_P/C_V = R$', '$C_V - C_P = R$'], c: 1, s: 'Fundamental relation: $C_P - C_V = R$.' },
+        { q: 'Work done in an isochoric (constant volume) process is:', o: ['$P\\Delta V$', '$nR\\Delta T$', '$0$', '$\\Delta U$'], c: 2, s: 'Since $\\Delta V = 0$, $W = \\int P\\,dV = 0$.' },
+        { q: 'The RMS speed of gas molecules is proportional to:', o: ['$T$', '$\\sqrt{T}$', '$T^2$', '$1/\\sqrt{T}$'], c: 1, s: '$v_{\\text{rms}} = \\sqrt{3RT/M} \\propto \\sqrt{T}$.' },
+        { q: 'Heat transfer from the Sun to Earth occurs by:', o: ['Conduction', 'Convection', 'Radiation', 'Advection'], c: 2, s: 'Thermal radiation requires no material medium.' },
+        { q: 'In an adiabatic expansion of an ideal gas, its temperature:', o: ['Increases', 'Decreases', 'Remains constant', 'Becomes zero'], c: 1, s: '$Q = 0$ and $W > 0 \\implies \\Delta U = -W < 0$, so $T$ drops.' },
+        { q: 'The First Law of Thermodynamics is a statement of conservation of:', o: ['Mass', 'Energy', 'Momentum', 'Charge'], c: 1, s: '$\\Delta Q = \\Delta U + W$ represents conservation of energy.' },
+        { q: 'For a diatomic gas at room temperature, the molar specific heat at constant volume $C_V$ is:', o: ['$\\frac{3}{2}R$', '$\\frac{5}{2}R$', '$\\frac{7}{2}R$', '$3R$'], c: 1, s: 'With $f = 5$ degrees of freedom (3 translational + 2 rotational), $C_V = \\frac{5}{2}R$.' },
+        { q: 'The SI unit of thermal conductivity $k$ is:', o: ['$\\text{W m}^{-1}\\text{K}^{-1}$', '$\\text{J m}^{-1}\\text{K}^{-1}$', '$\\text{W m K}^{-1}$', '$\\text{W m}^{-2}\\text{K}^{-1}$'], c: 0, s: 'From $dQ/dt = kA\\Delta T/L$, units of $k$ are $\\text{W m}^{-1}\\text{K}^{-1}$.' }
       ],
       'Modern Physics': [
         { q: 'The de Broglie wavelength of a particle of momentum $p$ is:', o: ['$hp$', '$h/p$', '$p/h$', '$h/p^2$'], c: 1, s: 'de Broglie relation: $\\lambda = h/p$.' },
         { q: 'The energy of the ground state of the hydrogen atom is:', o: ['$-13.6\\text{ eV}$', '$-3.4\\text{ eV}$', '$-1.51\\text{ eV}$', '$+13.6\\text{ eV}$'], c: 0, s: '$E_1 = -13.6/1^2 = -13.6\\text{ eV}$.' },
-        { q: 'The photoelectric effect confirms the:', o: ['Wave nature of light', 'Particle nature of light', 'Interference of light', 'Polarization of light'], c: 1, s: 'Einstein explained it using light quanta (photons).' }
+        { q: 'The photoelectric effect confirms the:', o: ['Wave nature of light', 'Particle nature of light', 'Interference of light', 'Polarization of light'], c: 1, s: 'Einstein explained it using light quanta (photons).' },
+        { q: 'The energy of the first excited state ($n=2$) of hydrogen is:', o: ['$-13.6\\text{ eV}$', '$-6.8\\text{ eV}$', '$-3.4\\text{ eV}$', '$-1.51\\text{ eV}$'], c: 2, s: '$E_2 = -13.6/2^2 = -3.4\\text{ eV}$.' },
+        { q: 'The minimum wavelength of X-rays produced at accelerating voltage $V$ is:', o: ['$hc/eV$', '$eV/hc$', '$hV/ec$', '$e/hcV$'], c: 0, s: '$eV = hc/\\lambda_{\\min} \\implies \\lambda_{\\min} = hc/eV$.' },
+        { q: 'Isotopes of an element have the same:', o: ['Mass number', 'Neutron number', 'Atomic number', 'Density'], c: 2, s: 'Isotopes share the same proton (atomic) number $Z$.' },
+        { q: 'In a pure semiconductor at absolute zero ($0\\text{ K}$), it behaves as:', o: ['A superconductor', 'A conductor', 'An insulator', 'A metal'], c: 2, s: 'At $0\\text{ K}$, the conduction band is empty so it behaves as an insulator.' },
+        { q: 'The rest mass of a photon is:', o: ['$9.1\\times 10^{-31}\\text{ kg}$', '$1.67\\times 10^{-27}\\text{ kg}$', '$0$', '$h/c$'], c: 2, s: 'Photons travel at $c$ and have zero rest mass.' },
+        { q: 'If the work function of a metal is $2\\text{ eV}$ and light of energy $5\\text{ eV}$ is incident, the maximum KE of photoelectrons is:', o: ['$2\\text{ eV}$', '$3\\text{ eV}$', '$5\\text{ eV}$', '$7\\text{ eV}$'], c: 1, s: '$K_{\\max} = h\\nu - \\phi_0 = 5 - 2 = 3\\text{ eV}$.' },
+        { q: 'In a $p$–$n$ junction diode, the depletion layer consists of:', o: ['Free electrons only', 'Holes only', 'Immobile ions', 'Neutral atoms only'], c: 2, s: 'Diffusion leaves behind immobile donor and acceptor ions.' }
       ]
     };
 
