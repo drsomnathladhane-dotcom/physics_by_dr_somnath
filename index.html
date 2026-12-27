@@ -842,17 +842,67 @@
     };
 
     function populateData() {
+      // Topic-wise lecture distribution for CSIR-NET / MH-SET (64 lectures total)
+      const netTopics = {
+        'Quantum Mechanics': [
+          'Wave-Particle Duality & Operators', '1D Potential Wells & Barriers', 'Simple Harmonic Oscillator & Ladder Ops',
+          'Angular Momentum & Spin-1/2', 'Hydrogen Atom & Central Potentials', 'Time-Independent Perturbation Theory',
+          'Variational Principle & WKB Method', 'Scattering Theory & Born Approx.', 'Time-Dependent Perturbation & Fermi Rule'
+        ],
+        'Classical Mechanics': [
+          'Lagrangian Formalism & Constraints', 'Euler-Lagrange & Cyclic Coordinates', 'Central Force & Kepler Orbits',
+          'Hamiltonian Dynamics & Phase Space', 'Poisson Brackets & Canonical Trans.', 'Hamilton-Jacobi & Action-Angle',
+          'Rigid Body Dynamics & Euler Eq.', 'Small Oscillations & Normal Modes', 'Special Theory of Relativity'
+        ],
+        'Electrodynamics': [
+          'Electrostatics & Gauss Law', 'Laplace/Poisson Eq. & Method of Images', 'Multipole Expansion & Dielectrics',
+          'Magnetostatics & Ampere Law', 'Maxwell Equations & Gauge Invariance', 'EM Waves in Vacuum & Conductors',
+          'Waveguides & Transmission Lines', 'Retarded Potentials & Larmor Radiation', 'Covariant Electrodynamics'
+        ],
+        'Mathematical Physics': [
+          'Vector Calculus & Curvilinear Coords', 'Linear Algebra, Eigenvalues & Matrices', 'Complex Analysis & Residue Theorem',
+          'Fourier & Laplace Transforms', 'Special Functions: Legendre & Hermite', 'Bessel & Laguerre Functions',
+          'Differential Equations & Green Functions'
+        ],
+        'Statistical Mechanics': [
+          'Microcanonical Ensemble & Entropy', 'Canonical Ensemble & Partition Function', 'Grand Canonical Ensemble',
+          'Maxwell-Boltzmann & Classical Gases', 'Fermi-Dirac Statistics & White Dwarfs', 'Bose-Einstein Statistics & BEC',
+          'Phase Transitions & Ising Model'
+        ],
+        'Solid State Physics': [
+          'Crystal Structure & Reciprocal Lattice', 'X-Ray Diffraction & Bragg Law', 'Lattice Vibrations & Phonons',
+          'Free Electron Gas & Fermi Surface', 'Band Theory & Bloch Theorem', 'Semiconductors & Hall Effect',
+          'Magnetism & Superconductivity'
+        ],
+        'Electronics': [
+          'Diodes, Zener & Rectifiers', 'BJT Biasing & Small-Signal Models', 'FET & MOSFET Amplifiers',
+          'Operational Amplifiers & Applications', 'Filters, Oscillators & Feedback', 'Digital Logic & Combinational Circuits'
+        ],
+        'Atomic & Molecular': [
+          'Hydrogen Spectrum & Fine Structure', 'Zeeman & Stark Effects', 'Multi-Electron Atoms & LS Coupling',
+          'Rotational & Vibrational Spectroscopy', 'Raman Spectroscopy & Selection Rules'
+        ],
+        'Nuclear & Particle': [
+          'Nuclear Properties & SEMF', 'Alpha, Beta & Gamma Decay', 'Nuclear Reactions & Q-Value',
+          'Shell Model & Magic Numbers', 'Elementary Particles & Quark Model'
+        ]
+      };
+
       const netSubjects = APP_DATA.net_set.chapters.filter(c => c !== 'All');
       netSubjects.forEach((subj, si) => {
-        for (let i = 1; i <= 4; i++) {
+        const topics = netTopics[subj] || [];
+        topics.forEach((topicTitle, i) => {
           APP_DATA.net_set.lectures.push({
-            id: `net-l-${si}-${i}`,
+            id: `net-l-${si}-${i + 1}`,
             chapter: subj,
-            title: `Ch ${i}: ${subj} Core Concepts`,
-            duration: `${40 + i * 5} min`,
+            title: `L${i + 1}: ${topicTitle}`,
+            duration: `${40 + (i % 4) * 5} min`,
             youtubeId: '',
-            points: ['Fundamental derivations', 'Previous year problem tricks', 'Quick revision summary']
+            points: ['Core derivation & concepts', 'PYQ problem-solving tricks', 'Quick revision summary']
           });
+        });
+
+        for (let i = 1; i <= 4; i++) {
           APP_DATA.net_set.notes.push({
             id: `net-n-${si}-${i}`,
             chapter: subj,
@@ -860,6 +910,7 @@
             driveUrl: ''
           });
         }
+
         const seeds = netSeeds[subj] || [];
         seeds.forEach((seed, i) => {
           APP_DATA.net_set.quizzes.push({
@@ -872,19 +923,33 @@
             solution: seed.s
           });
         });
+
+        // Populate CSIR-NET / MH-SET formulas from formulaBankNet
+        const fList = formulaBankNet[subj] || [];
+        fList.forEach((f, i) => {
+          APP_DATA.net_set.formulas.push({
+            id: `net-f-${si}-${i}`,
+            chapter: subj,
+            title: f.t,
+            latex: f.l
+          });
+        });
       });
 
       const jeeSubjects = APP_DATA.jee_neet.chapters.filter(c => c !== 'All');
       jeeSubjects.forEach((subj, si) => {
-        for (let i = 1; i <= 3; i++) {
+        for (let i = 1; i <= 5; i++) {
           APP_DATA.jee_neet.lectures.push({
             id: `jee-l-${si}-${i}`,
             chapter: subj,
-            title: `Ch ${i}: ${subj} Essentials`,
-            duration: `${35 + i * 5} min`,
+            title: `L${i}: ${subj} Essentials`,
+            duration: `${35 + (i % 3) * 5} min`,
             youtubeId: '',
             points: ['NCERT highlights', 'Shortcut formulas', 'Numerical practice']
           });
+        }
+
+        for (let i = 1; i <= 3; i++) {
           APP_DATA.jee_neet.notes.push({
             id: `jee-n-${si}-${i}`,
             chapter: subj,
@@ -892,6 +957,7 @@
             driveUrl: ''
           });
         }
+
         const seeds = jeeSeeds[subj] || [];
         seeds.forEach((seed, i) => {
           APP_DATA.jee_neet.quizzes.push({
@@ -902,6 +968,17 @@
             options: seed.o,
             correct: seed.c,
             solution: seed.s
+          });
+        });
+
+        // Populate JEE / NEET / MHT-CET formulas from formulaBankJee
+        const fList = formulaBankJee[subj] || [];
+        fList.forEach((f, i) => {
+          APP_DATA.jee_neet.formulas.push({
+            id: `jee-f-${si}-${i}`,
+            chapter: subj,
+            title: f.t,
+            latex: f.l
           });
         });
       });
