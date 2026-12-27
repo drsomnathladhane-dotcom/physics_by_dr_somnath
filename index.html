@@ -375,7 +375,13 @@
         { q: 'The eigenvalues of a Hermitian matrix are always:', o: ['Purely imaginary', 'Real', 'Complex conjugates', 'Zero'], c: 1, s: 'Hermitian operators/matrices ($A^\\dagger = A$) always have real eigenvalues.' },
         { q: 'The eigenvalues of a unitary matrix always have modulus equal to:', o: ['$0$', '$1$', '$2$', '$\\infty$'], c: 1, s: 'Unitary matrices ($U^\\dagger U = I$) satisfy $|\\lambda| = 1$.' },
         { q: 'The value of the Beta function $B(1/2, 1/2)$ is:', o: ['$\\sqrt{\\pi}$', '$\\pi$', '$\\pi/2$', '$1$'], c: 1, s: '$B(1/2, 1/2) = \\frac{\\Gamma(1/2)^2}{\\Gamma(1)} = \\pi$.' },
-        { q: 'The curl of the gradient of any smooth scalar field $\\phi$ is:', o: ['$\\nabla^2\\phi$', '$\\mathbf{0}$', '$1$', '$\\nabla\\phi$'], c: 1, s: 'Standard vector identity: $\\nabla\\times(\\nabla\\phi) = \\mathbf{0}$.' }
+        { q: 'The curl of the gradient of any smooth scalar field $\\phi$ is:', o: ['$\\nabla^2\\phi$', '$\\mathbf{0}$', '$1$', '$\\nabla\\phi$'], c: 1, s: 'Standard vector identity: $\\nabla\\times(\\nabla\\phi) = \\mathbf{0}$.' },
+        { q: 'The residue of $f(z) = \\frac{1}{(z-1)^2}$ at $z = 1$ is:', o: ['$0$', '$1$', '$-1$', '$2\\pi i$'], c: 0, s: 'The coefficient of $(z-1)^{-1}$ in the Laurent series is $0$.' },
+        { q: 'For a symmetric matrix $A$, its eigenvectors corresponding to distinct eigenvalues are:', o: ['Parallel', 'Orthogonal', 'Zero', 'Imaginary'], c: 1, s: 'Real symmetric (and Hermitian) matrices have mutually orthogonal eigenvectors.' },
+        { q: 'The Laplace transform of $\\sin(at)$ is:', o: ['$\\frac{s}{s^2+a^2}$', '$\\frac{a}{s^2+a^2}$', '$\\frac{a}{s^2-a^2}$', '$\\frac{s}{s^2-a^2}$'], c: 1, s: 'Standard Laplace transform: $\\mathcal{L}\\{\\sin(at)\\} = \\frac{a}{s^2+a^2}$.' },
+        { q: 'The value of the Legendre polynomial $P_n(1)$ for any non-negative integer $n$ is:', o: ['$0$', '$1$', '$(-1)^n$', '$n$'], c: 1, s: 'By normalization of Legendre polynomials, $P_n(1) = 1$ and $P_n(-1) = (-1)^n$.' },
+        { q: 'The divergence of the curl of any smooth vector field $\\mathbf{A}$ is:', o: ['$\\nabla^2\\mathbf{A}$', '$0$', '$1$', '$\\nabla\\cdot\\mathbf{A}$'], c: 1, s: 'Vector identity: $\\nabla\\cdot(\\nabla\\times\\mathbf{A}) = 0$.' },
+        { q: 'The determinant of an orthogonal matrix $O$ can only be:', o: ['$0$ or $1$', '$+1$ or $-1$', '$0$ or $-1$', '$\\pm i$'], c: 1, s: 'Since $O^T O = I$, $(\\det O)^2 = 1 \\implies \\det O = \\pm 1$.' }
       ],
       'Statistical Mechanics': [
         { q: 'For an ideal monatomic gas in 3D, the average kinetic energy per particle is:', o: ['$\\frac{1}{2}k_BT$', '$k_BT$', '$\\frac{3}{2}k_BT$', '$3k_BT$'], c: 2, s: 'Equipartition theorem gives $\\frac{1}{2}k_BT$ per quadratic degree of freedom.' },
@@ -387,7 +393,13 @@
         { q: 'For a classical 1D harmonic oscillator at temperature $T$, the average energy is:', o: ['$\\frac{1}{2}k_BT$', '$k_BT$', '$\\frac{3}{2}k_BT$', '$2k_BT$'], c: 1, s: 'One kinetic + one potential quadratic term $\\implies \\frac{1}{2}k_BT + \\frac{1}{2}k_BT = k_BT$.' },
         { q: 'The ratio $C_P/C_V$ for an ideal monatomic gas is:', o: ['$7/5$', '$5/3$', '$4/3$', '$3/2$'], c: 1, s: 'For $f = 3$, $\\gamma = 1 + 2/3 = 5/3$.' },
         { q: 'For a photon gas, the pressure $P$ is related to energy density $u$ by:', o: ['$P = u$', '$P = u/3$', '$P = 2u/3$', '$P = u/2$'], c: 1, s: 'Relativistic/photon gas equation of state: $P = u/3$.' },
-        { q: 'The entropy of a perfectly ordered crystal at $T = 0\\text{ K}$ is:', o: ['$k_B\\ln 2$', '$0$', '$\\infty$', '$R$'], c: 1, s: 'By the Third Law of Thermodynamics, $\\Omega = 1 \\implies S = k_B\\ln 1 = 0$.' }
+        { q: 'The entropy of a perfectly ordered crystal at $T = 0\\text{ K}$ is:', o: ['$k_B\\ln 2$', '$0$', '$\\infty$', '$R$'], c: 1, s: 'By the Third Law of Thermodynamics, $\\Omega = 1 \\implies S = k_B\\ln 1 = 0$.' },
+        { q: 'For a non-relativistic 3D ideal gas, the Helmholtz free energy $F$ scales with volume $V$ as:', o: ['$-Nk_BT\\ln V$', '$+Nk_BT\\ln V$', '$1/V$', '$V^2$'], c: 0, s: '$Z \\propto V^N \\implies F = -k_BT\\ln Z = -Nk_BT\\ln V + \\text{const}$.' },
+        { q: 'In a canonical ensemble, the variance of energy $\\langle (\\Delta E)^2 \\rangle$ is equal to:', o: ['$k_BT C_V$', '$k_BT^2 C_V$', '$C_V / k_BT$', '$\\beta C_V$'], c: 1, s: 'Fluctuation-dissipation relation: $\\langle (\\Delta E)^2 \\rangle = k_B T^2 C_V$.' },
+        { q: 'At high temperature and low density, both Fermi–Dirac and Bose–Einstein distributions reduce to:', o: ['Planck distribution', 'Maxwell–Boltzmann distribution', 'Uniform distribution', 'Gaussian distribution'], c: 1, s: 'When $e^{(E-\\mu)/k_BT} \\gg 1$, the $\\pm 1$ term becomes negligible.' },
+        { q: 'The chemical potential of a photon gas is always:', o: ['Positive', 'Negative', 'Zero', 'Equal to $k_BT$'], c: 2, s: 'Photon number is not conserved in thermal equilibrium, so $\\mu = 0$.' },
+        { q: 'The value of the Fermi–Dirac distribution $f(E)$ at $E = \\mu$ for any finite $T > 0$ is:', o: ['$0$', '$1/2$', '$1$', '$1/e$'], c: 1, s: '$f(\\mu) = \\frac{1}{e^0 + 1} = \\frac{1}{2}$.' },
+        { q: 'For a 3D ultra-relativistic ideal gas ($E = pc$), the average energy per particle is:', o: ['$\\frac{3}{2}k_BT$', '$2k_BT$', '$3k_BT$', '$\\frac{5}{2}k_BT$'], c: 2, s: 'By generalized equipartition, each linear momentum term contributes $k_BT$, giving $3k_BT$.' }
       ],
       'Solid State Physics': [
         { q: 'The packing fraction of a face-centered cubic (FCC) lattice is:', o: ['$0.52$', '$0.68$', '$0.74$', '$0.34$'], c: 2, s: 'FCC has the highest close-packing efficiency for identical spheres: $\\frac{\\pi\\sqrt{2}}{6} \\approx 0.74$.' },
@@ -399,7 +411,13 @@
         { q: 'The coordination number of a face-centered cubic (FCC) lattice is:', o: ['$6$', '$8$', '$12$', '$4$'], c: 2, s: 'Each atom in FCC has 12 nearest neighbors.' },
         { q: 'The number of atoms per unit cell in a BCC lattice is:', o: ['$1$', '$2$', '$4$', '$6$'], c: 1, s: 'BCC has $8\\times\\frac{1}{8} + 1 = 2$ atoms per unit cell.' },
         { q: 'In a Type-I superconductor below $T_c$, the magnetic susceptibility $\\chi$ is:', o: ['$0$', '$+1$', '$-1$', '$\\infty$'], c: 2, s: 'Perfect diamagnetism (Meissner effect): $B = 0 \\implies \\chi = -1$.' },
-        { q: 'The Hall coefficient of a metal with only free electrons of density $n$ is:', o: ['$+1/ne$', '$-1/ne$', '$ne$', '$-ne$'], c: 1, s: '$R_H = -1/(ne)$ for electron conduction.' }
+        { q: 'The Hall coefficient of a metal with only free electrons of density $n$ is:', o: ['$+1/ne$', '$-1/ne$', '$ne$', '$-ne$'], c: 1, s: '$R_H = -1/(ne)$ for electron conduction.' },
+        { q: 'The reciprocal lattice of a body-centered cubic (BCC) lattice is:', o: ['Simple cubic', 'BCC', 'FCC', 'Hexagonal'], c: 2, s: 'The reciprocal of BCC is FCC, and the reciprocal of FCC is BCC.' },
+        { q: 'The reciprocal lattice of a face-centered cubic (FCC) lattice is:', o: ['Simple cubic', 'BCC', 'FCC', 'Tetragonal'], c: 1, s: 'The reciprocal lattice of FCC is BCC.' },
+        { q: 'The coordination number of a simple cubic (SC) lattice is:', o: ['$4$', '$6$', '$8$', '$12$'], c: 1, s: 'Each atom in a simple cubic lattice has 6 nearest neighbors.' },
+        { q: 'The coordination number of a body-centered cubic (BCC) lattice is:', o: ['$6$', '$8$', '$12$', '$14$'], c: 1, s: 'The center atom touches all 8 corner atoms in BCC.' },
+        { q: 'According to the Wiedemann–Franz law, the ratio $\\kappa/(\\sigma T)$ is proportional to:', o: ['$T$', '$T^2$', 'A universal constant (Lorenz number)', '$1/T$'], c: 2, s: '$L = \\frac{\\pi^2}{3}(k_B/e)^2$ is the Lorenz number.' },
+        { q: 'The number of atoms per unit cell in a face-centered cubic (FCC) lattice is:', o: ['$1$', '$2$', '$4$', '$6$'], c: 2, s: 'FCC has $8\\times\\frac{1}{8} + 6\\times\\frac{1}{2} = 4$ atoms per unit cell.' }
       ],
       'Electronics': [
         { q: 'In an ideal operational amplifier, the open-loop voltage gain is:', o: ['$0$', '$1$', '$100$', '$\\infty$'], c: 3, s: 'An ideal op-amp has infinite open-loop gain and infinite input impedance.' },
@@ -455,7 +473,10 @@
         { q: 'The area under a force–time graph gives:', o: ['Work done', 'Power', 'Impulse', 'Kinetic energy'], c: 2, s: '$J = \\int F\\,dt = \\Delta p$.' },
         { q: 'The dimensional formula of Young\'s modulus is the same as that of:', o: ['Force', 'Pressure', 'Energy', 'Torque'], c: 1, s: 'Young\'s modulus = Stress / Strain = Force / Area, same as pressure ($[ML^{-1}T^{-2}]$).' },
         { q: 'A body of mass $m$ moving with speed $v$ collides elastically head-on with an identical stationary body. After collision, the first body:', o: ['Rebounds with $-v$', 'Comes to rest', 'Moves with $v/2$', 'Moves with $v$'], c: 1, s: 'Identical masses exchange velocities in a 1D elastic collision.' },
-        { q: 'The excess pressure inside a soap bubble of radius $R$ and surface tension $T$ is:', o: ['$T/R$', '$2T/R$', '$4T/R$', '$8T/R$'], c: 2, s: 'A soap bubble has two free surfaces, giving $\\Delta P = 4T/R$.' }
+        { q: 'The excess pressure inside a soap bubble of radius $R$ and surface tension $T$ is:', o: ['$T/R$', '$2T/R$', '$4T/R$', '$8T/R$'], c: 2, s: 'A soap bubble has two free surfaces, giving $\\Delta P = 4T/R$.' },
+        { q: 'A satellite orbits very close to Earth. Its orbital velocity is approximately:', o: ['$7.9\\text{ km/s}$', '$11.2\\text{ km/s}$', '$9.8\\text{ km/s}$', '$3.1\\text{ km/s}$'], c: 0, s: '$v_o = \\sqrt{gR} \\approx 7.9\\text{ km/s}$.' },
+        { q: 'The coefficient of restitution $e$ for a perfectly elastic collision is:', o: ['$0$', '$0.5$', '$1$', '$\\infty$'], c: 2, s: 'Relative velocity of separation equals relative velocity of approach: $e = 1$.' },
+        { q: 'If the radius of Earth shrinks by $1\\%$ keeping mass constant, acceleration due to gravity $g$:', o: ['Decreases by $2\\%$', 'Increases by $2\\%$', 'Increases by $1\\%$', 'Remains unchanged'], c: 1, s: '$g = GM/R^2 \\implies \\Delta g/g = -2\\Delta R/R = +2\\%$.' }
       ],
       'Electromagnetism': [
         { q: 'The SI unit of magnetic flux is:', o: ['Tesla', 'Weber', 'Henry', 'Farad'], c: 1, s: 'Magnetic flux $\\Phi_B = \\mathbf{B}\\cdot\\mathbf{A}$ has SI unit Weber (Wb).' },
@@ -468,7 +489,10 @@
         { q: 'A step-up transformer increases:', o: ['Power', 'Frequency', 'Voltage', 'Current'], c: 2, s: 'With $N_s > N_p$, $V_s > V_p$ while power remains ideally constant.' },
         { q: 'A charge $q$ moves parallel to a uniform magnetic field $\\mathbf{B}$. The magnetic force on it is:', o: ['$qvB$', '$qvB/2$', '$0$', '$2qvB$'], c: 2, s: '$\\mathbf{F} = q(\\mathbf{v}\\times\\mathbf{B}) = 0$ when $\\theta = 0^\\circ$.' },
         { q: 'Kirchhoff\'s junction rule (KCL) is based on conservation of:', o: ['Energy', 'Charge', 'Momentum', 'Flux'], c: 1, s: 'Total current entering a junction equals total current leaving it.' },
-        { q: 'If the distance between two point charges is doubled, the electrostatic force between them becomes:', o: ['Doubled', 'Halved', 'One-fourth', 'Four times'], c: 2, s: 'By Coulomb\'s law, $F \\propto 1/r^2$.' }
+        { q: 'If the distance between two point charges is doubled, the electrostatic force between them becomes:', o: ['Doubled', 'Halved', 'One-fourth', 'Four times'], c: 2, s: 'By Coulomb\'s law, $F \\propto 1/r^2$.' },
+        { q: 'The SI unit of electric field intensity is:', o: ['$\\text{N/C}$', '$\\text{J/C}$', '$\\text{C/m}$', '$\\text{N}\\cdot\\text{m}$'], c: 0, s: '$E = F/q$, measured in N/C (or V/m).' },
+        { q: 'The equivalent resistance of two identical resistors $R$ connected in parallel is:', o: ['$2R$', '$R/2$', '$R/4$', '$R$'], c: 1, s: '$1/R_{\\text{eq}} = 1/R + 1/R \\implies R_{\\text{eq}} = R/2$.' },
+        { q: 'Which rule gives the direction of induced current in a coil?', o: ['Coulomb\'s law', 'Lenz\'s law', 'Ohm\'s law', 'Ampère\'s law'], c: 1, s: 'Lenz\'s law determines the polarity of induced EMF and current.' }
       ],
       'Optics': [
         { q: 'In Young\'s double slit experiment, fringe width $\\beta$ is directly proportional to:', o: ['Slit separation $d$', 'Wavelength $\\lambda$', '$1/D$', '$\\lambda^2$'], c: 1, s: '$\\beta = \\frac{\\lambda D}{d}$, so $\\beta \\propto \\lambda$.' },
@@ -480,7 +504,10 @@
         { q: 'Two thin lenses of power $+4\\text{ D}$ and $-2\\text{ D}$ in contact have net power:', o: ['$+6\\text{ D}$', '$+2\\text{ D}$', '$-2\\text{ D}$', '$-8\\text{ D}$'], c: 1, s: '$P_{\\text{net}} = P_1 + P_2 = +4 - 2 = +2\\text{ D}$.' },
         { q: 'When light enters from air into glass, which quantity remains unchanged?', o: ['Speed', 'Wavelength', 'Frequency', 'Intensity'], c: 2, s: 'Frequency depends only on the source and does not change with the medium.' },
         { q: 'According to Malus\'s law, when unpolarized light passes through a polarizer and then an analyzer at $60^\\circ$, the transmitted intensity is:', o: ['$I_0/2$', '$I_0/4$', '$I_0/8$', '$I_0$'], c: 2, s: 'After first polarizer $I_1 = I_0/2$; after analyzer $I = I_1\\cos^2 60^\\circ = I_0/8$.' },
-        { q: 'The focal length of a plane mirror is:', o: ['Zero', '$1\\text{ m}$', 'Infinity', '$-1\\text{ m}$'], c: 2, s: 'Radius of curvature of a plane mirror is infinite, so $f = \\infty$.' }
+        { q: 'The focal length of a plane mirror is:', o: ['Zero', '$1\\text{ m}$', 'Infinity', '$-1\\text{ m}$'], c: 2, s: 'Radius of curvature of a plane mirror is infinite, so $f = \\infty$.' },
+        { q: 'The image formed by a convex mirror of a real object is always:', o: ['Real and inverted', 'Virtual, erect, and diminished', 'Virtual and magnified', 'Real and magnified'], c: 1, s: 'Convex mirrors always produce virtual, erect, and smaller images.' },
+        { q: 'Optical fibers work on the principle of:', o: ['Diffraction', 'Polarization', 'Total internal reflection', 'Interference'], c: 2, s: 'Light undergoes repeated TIR inside the high-index core.' },
+        { q: 'The refractive index of a medium is highest for which visible color?', o: ['Red', 'Green', 'Yellow', 'Violet'], c: 3, s: 'Shorter wavelength (violet) bends most and has the highest refractive index.' }
       ],
       'Thermodynamics': [
         { q: 'An isothermal process in an ideal gas keeps which quantity constant?', o: ['Pressure', 'Volume', 'Temperature', 'Entropy'], c: 2, s: 'Isothermal means constant temperature ($\\Delta T = 0$).' },
@@ -492,7 +519,10 @@
         { q: 'In an adiabatic expansion of an ideal gas, its temperature:', o: ['Increases', 'Decreases', 'Remains constant', 'Becomes zero'], c: 1, s: '$Q = 0$ and $W > 0 \\implies \\Delta U = -W < 0$, so $T$ drops.' },
         { q: 'The First Law of Thermodynamics is a statement of conservation of:', o: ['Mass', 'Energy', 'Momentum', 'Charge'], c: 1, s: '$\\Delta Q = \\Delta U + W$ represents conservation of energy.' },
         { q: 'For a diatomic gas at room temperature, the molar specific heat at constant volume $C_V$ is:', o: ['$\\frac{3}{2}R$', '$\\frac{5}{2}R$', '$\\frac{7}{2}R$', '$3R$'], c: 1, s: 'With $f = 5$ degrees of freedom (3 translational + 2 rotational), $C_V = \\frac{5}{2}R$.' },
-        { q: 'The SI unit of thermal conductivity $k$ is:', o: ['$\\text{W m}^{-1}\\text{K}^{-1}$', '$\\text{J m}^{-1}\\text{K}^{-1}$', '$\\text{W m K}^{-1}$', '$\\text{W m}^{-2}\\text{K}^{-1}$'], c: 0, s: 'From $dQ/dt = kA\\Delta T/L$, units of $k$ are $\\text{W m}^{-1}\\text{K}^{-1}$.' }
+        { q: 'The SI unit of thermal conductivity $k$ is:', o: ['$\\text{W m}^{-1}\\text{K}^{-1}$', '$\\text{J m}^{-1}\\text{K}^{-1}$', '$\\text{W m K}^{-1}$', '$\\text{W m}^{-2}\\text{K}^{-1}$'], c: 0, s: 'From $dQ/dt = kA\\Delta T/L$, units of $k$ are $\\text{W m}^{-1}\\text{K}^{-1}$.' },
+        { q: 'In a cyclic process, the net change in internal energy $\\Delta U$ is:', o: ['Positive', 'Negative', 'Zero', 'Equal to $Q$'], c: 2, s: 'Internal energy is a state function, so $\\Delta U = 0$ over a complete cycle.' },
+        { q: 'At what temperature are the Celsius and Fahrenheit scales equal?', o: ['$0^\\circ$', '$-40^\\circ$', '$-32^\\circ$', '$32^\\circ$'], c: 1, s: '$C = \\frac{5}{9}(C - 32) \\implies C = -40^\\circ$.' },
+        { q: 'A blackbody is a good absorber and therefore also a good:', o: ['Reflector', 'Insulator', 'Emitter', 'Transmitter'], c: 2, s: 'By Kirchhoff\'s law of thermal radiation, good absorbers are good emitters.' }
       ],
       'Modern Physics': [
         { q: 'The de Broglie wavelength of a particle of momentum $p$ is:', o: ['$hp$', '$h/p$', '$p/h$', '$h/p^2$'], c: 1, s: 'de Broglie relation: $\\lambda = h/p$.' },
@@ -504,7 +534,10 @@
         { q: 'In a pure semiconductor at absolute zero ($0\\text{ K}$), it behaves as:', o: ['A superconductor', 'A conductor', 'An insulator', 'A metal'], c: 2, s: 'At $0\\text{ K}$, the conduction band is empty so it behaves as an insulator.' },
         { q: 'The rest mass of a photon is:', o: ['$9.1\\times 10^{-31}\\text{ kg}$', '$1.67\\times 10^{-27}\\text{ kg}$', '$0$', '$h/c$'], c: 2, s: 'Photons travel at $c$ and have zero rest mass.' },
         { q: 'If the work function of a metal is $2\\text{ eV}$ and light of energy $5\\text{ eV}$ is incident, the maximum KE of photoelectrons is:', o: ['$2\\text{ eV}$', '$3\\text{ eV}$', '$5\\text{ eV}$', '$7\\text{ eV}$'], c: 1, s: '$K_{\\max} = h\\nu - \\phi_0 = 5 - 2 = 3\\text{ eV}$.' },
-        { q: 'In a $p$–$n$ junction diode, the depletion layer consists of:', o: ['Free electrons only', 'Holes only', 'Immobile ions', 'Neutral atoms only'], c: 2, s: 'Diffusion leaves behind immobile donor and acceptor ions.' }
+        { q: 'In a $p$–$n$ junction diode, the depletion layer consists of:', o: ['Free electrons only', 'Holes only', 'Immobile ions', 'Neutral atoms only'], c: 2, s: 'Diffusion leaves behind immobile donor and acceptor ions.' },
+        { q: 'Which radiation has the highest penetrating power?', o: ['Alpha rays', 'Beta rays', 'Gamma rays', 'UV rays'], c: 2, s: 'Gamma rays are high-energy EM photons with zero charge and mass.' },
+        { q: 'Nuclear fusion in the Sun primarily converts:', o: ['Uranium into Lead', 'Hydrogen into Helium', 'Helium into Carbon', 'Oxygen into Nitrogen'], c: 1, s: 'Proton–proton chain fuses hydrogen nuclei into helium, releasing energy.' },
+        { q: 'In a forward-biased $p$–$n$ junction diode, the width of the depletion layer:', o: ['Increases', 'Decreases', 'Remains constant', 'Becomes infinite'], c: 1, s: 'Forward bias opposes the built-in potential, narrowing the depletion region.' }
       ]
     };
 
